@@ -9,3 +9,6 @@
 .cxx
 local.properties
 .kotlin
+
+# El PDF de explicacion se maneja aparte del codigo
+*.pdf
