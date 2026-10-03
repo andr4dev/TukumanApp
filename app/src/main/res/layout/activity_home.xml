@@ -35,6 +35,15 @@
         android:layout_marginBottom="10dp" />
 
     <Button
+        android:id="@+id/botonCategorias"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Categorías"
+        android:textColor="@color/blanco"
+        android:backgroundTint="@color/naranja"
+        android:layout_marginBottom="10dp" />
+
+    <Button
         android:id="@+id/botonCerrarSesion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

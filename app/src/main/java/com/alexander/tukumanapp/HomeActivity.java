@@ -12,6 +12,7 @@ public class HomeActivity extends Activity {
 
     private Button botonRegistrar;
     private Button botonVerProductos;
+    private Button botonCategorias;
     private Button botonCerrarSesion;
 
     @Override
@@ -21,6 +22,7 @@ public class HomeActivity extends Activity {
 
         botonRegistrar = findViewById(R.id.botonRegistrar);
         botonVerProductos = findViewById(R.id.botonVerProductos);
+        botonCategorias = findViewById(R.id.botonCategorias);
         botonCerrarSesion = findViewById(R.id.botonCerrarSesion);
 
         botonRegistrar.setOnClickListener(new View.OnClickListener() {
@@ -34,6 +36,13 @@ public class HomeActivity extends Activity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(HomeActivity.this, ListaProductosActivity.class));
+            }
+        });
+
+        botonCategorias.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(HomeActivity.this, CategoriaActivity.class));
             }
         });
 
