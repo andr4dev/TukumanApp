@@ -1,7 +1,10 @@
 package com.alexander.tukumanapp;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -41,10 +44,25 @@ public class ListaProductosActivity extends Activity {
                 productos);
 
         listaProductos.setAdapter(adaptador);
+
+        // Al tocar un producto lo mandamos a la pantalla de editar
+        listaProductos.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int posicion, long id) {
+
+                Producto producto = productos.get(posicion);
+
+                Intent intent = new Intent(ListaProductosActivity.this, EditarProductoActivity.class);
+                intent.putExtra("id", producto.getId());
+                intent.putExtra("nombre", producto.getNombre());
+                intent.putExtra("precio", producto.getPrecio());
+                startActivity(intent);
+            }
+        });
     }
 
     // Se usa onResume para que la lista se actualice cuando volvemos
-    // de registrar un producto
+    // de registrar o de editar un producto
     @Override
     protected void onResume() {
         super.onResume();

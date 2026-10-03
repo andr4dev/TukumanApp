@@ -10,7 +10,13 @@
         android:layout_height="wrap_content"
         android:text="Lista de Productos"
         android:textSize="24sp"
-        android:textStyle="bold"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Toque un producto para editarlo"
+        android:textSize="14sp"
         android:layout_marginBottom="15dp" />
 
     <ListView
