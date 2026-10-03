@@ -27,6 +27,17 @@
     <ListView
         android:id="@+id/listaCategorias"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/botonVolver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="VOLVER"
+        android:textColor="@color/blanco"
+        android:backgroundTint="@color/negro"
+        android:layout_marginTop="10dp" />
+
 
 </LinearLayout>

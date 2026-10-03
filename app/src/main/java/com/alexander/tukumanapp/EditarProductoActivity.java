@@ -28,6 +28,8 @@ public class EditarProductoActivity extends Activity {
     // El id del producto llega desde la lista de productos
     private String idProducto;
 
+    private Button botonVolver;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,6 +41,15 @@ public class EditarProductoActivity extends Activity {
         campoPrecio = findViewById(R.id.campoPrecio);
         botonActualizar = findViewById(R.id.botonActualizar);
         botonEliminar = findViewById(R.id.botonEliminar);
+        botonVolver = findViewById(R.id.botonVolver);
+
+        // Con esto se cierra la pantalla y volvemos a la anterior
+        botonVolver.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
 
         idProducto = getIntent().getStringExtra("id");
 

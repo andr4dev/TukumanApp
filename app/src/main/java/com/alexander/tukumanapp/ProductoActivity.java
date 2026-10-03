@@ -27,6 +27,8 @@ public class ProductoActivity extends Activity {
     private EditText campoDescripcion;
     private Button botonGuardar;
 
+    private Button botonVolver;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -47,6 +49,15 @@ public class ProductoActivity extends Activity {
         campoPrecio = findViewById(R.id.campoPrecio);
         campoDescripcion = findViewById(R.id.campoDescripcion);
         botonGuardar = findViewById(R.id.botonGuardar);
+        botonVolver = findViewById(R.id.botonVolver);
+
+        // Con esto se cierra la pantalla y volvemos a la anterior
+        botonVolver.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
 
         botonGuardar.setOnClickListener(new View.OnClickListener() {
             @Override

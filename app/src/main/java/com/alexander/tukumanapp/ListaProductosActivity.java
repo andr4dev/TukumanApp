@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -30,6 +31,8 @@ public class ListaProductosActivity extends Activity {
     private ArrayList<Producto> productos;
     private ArrayAdapter<Producto> adaptador;
 
+    private Button botonVolver;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,6 +42,15 @@ public class ListaProductosActivity extends Activity {
 
         listaProductos = findViewById(R.id.listaProductos);
         textoVacio = findViewById(R.id.textoVacio);
+        botonVolver = findViewById(R.id.botonVolver);
+
+        // Con esto se cierra la pantalla y volvemos a la anterior
+        botonVolver.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
 
         productos = new ArrayList<>();
 

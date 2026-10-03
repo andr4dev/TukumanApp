@@ -49,4 +49,14 @@
         android:backgroundTint="@color/magenta"
         android:layout_marginTop="10dp" />
 
+    <Button
+        android:id="@+id/botonVolver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="VOLVER"
+        android:textColor="@color/blanco"
+        android:backgroundTint="@color/negro"
+        android:layout_marginTop="10dp" />
+
+
 </LinearLayout>
