@@ -24,13 +24,14 @@ public class HomeActivity extends Activity {
         botonVerProductos = findViewById(R.id.botonVerProductos);
         botonCerrarSesion = findViewById(R.id.botonCerrarSesion);
 
-        // Estas dos pantallas todavia no estan hechas
         botonRegistrar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(HomeActivity.this, "Pantalla en construcción", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(HomeActivity.this, ProductoActivity.class));
             }
         });
+
+        // Esta pantalla todavia no esta hecha
 
         botonVerProductos.setOnClickListener(new View.OnClickListener() {
             @Override
