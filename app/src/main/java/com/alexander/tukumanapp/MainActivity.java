@@ -45,10 +45,20 @@ public class MainActivity extends Activity {
         String correo = campoCorreo.getText().toString().trim();
         String password = campoPassword.getText().toString().trim();
 
+        // Validamos antes de mandar los datos a Firebase
+        if (correo.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Escriba el correo y la contraseña", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        botonIngresar.setEnabled(false);
+
         auth.signInWithEmailAndPassword(correo, password)
                 .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                     @Override
                     public void onComplete(Task<AuthResult> resultado) {
+
+                        botonIngresar.setEnabled(true);
 
                         if (resultado.isSuccessful()) {
 

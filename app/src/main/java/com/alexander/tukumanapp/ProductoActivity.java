@@ -53,7 +53,25 @@ public class ProductoActivity extends Activity {
         String textoPrecio = campoPrecio.getText().toString().trim();
         String descripcion = campoDescripcion.getText().toString().trim();
 
-        double precio = Double.parseDouble(textoPrecio);
+        if (nombre.isEmpty() || textoPrecio.isEmpty()) {
+            Toast.makeText(this, "Complete los datos", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Si el usuario escribe letras o una coma, parseDouble lanza error
+        // y la aplicacion se cierra, por eso usamos try catch
+        double precio;
+        try {
+            precio = Double.parseDouble(textoPrecio.replace(",", "."));
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "El precio no es un número válido", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (precio <= 0) {
+            Toast.makeText(this, "El precio debe ser mayor a cero", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
         Map<String, Object> datos = new HashMap<>();
         datos.put("nombre", nombre);
@@ -70,6 +88,8 @@ public class ProductoActivity extends Activity {
                         Toast.makeText(ProductoActivity.this,
                                 "Producto guardado",
                                 Toast.LENGTH_SHORT).show();
+
+                        limpiarCampos();
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
@@ -81,5 +101,12 @@ public class ProductoActivity extends Activity {
                                 Toast.LENGTH_SHORT).show();
                     }
                 });
+    }
+
+    private void limpiarCampos() {
+        campoNombre.setText("");
+        campoCategoria.setText("");
+        campoPrecio.setText("");
+        campoDescripcion.setText("");
     }
 }

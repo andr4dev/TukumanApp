@@ -70,7 +70,23 @@ public class EditarProductoActivity extends Activity {
         String nombre = campoNombre.getText().toString().trim();
         String textoPrecio = campoPrecio.getText().toString().trim();
 
-        double precio = Double.parseDouble(textoPrecio);
+        if (nombre.isEmpty() || textoPrecio.isEmpty()) {
+            Toast.makeText(this, "Complete los datos", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        double precio;
+        try {
+            precio = Double.parseDouble(textoPrecio.replace(",", "."));
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "El precio no es un número válido", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (precio <= 0) {
+            Toast.makeText(this, "El precio debe ser mayor a cero", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
         Map<String, Object> datos = new HashMap<>();
         datos.put("nombre", nombre);

@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnFailureListener;
@@ -24,6 +25,7 @@ public class ListaProductosActivity extends Activity {
     private FirebaseFirestore db;
 
     private ListView listaProductos;
+    private TextView textoVacio;
 
     private ArrayList<Producto> productos;
     private ArrayAdapter<Producto> adaptador;
@@ -36,6 +38,7 @@ public class ListaProductosActivity extends Activity {
         db = FirebaseFirestore.getInstance();
 
         listaProductos = findViewById(R.id.listaProductos);
+        textoVacio = findViewById(R.id.textoVacio);
 
         productos = new ArrayList<>();
 
@@ -87,6 +90,7 @@ public class ListaProductosActivity extends Activity {
                             producto.setCategoria(documento.getString("categoria"));
                             producto.setDescripcion(documento.getString("descripcion"));
 
+                            // El precio puede venir vacio, por eso se revisa
                             Double precio = documento.getDouble("precio");
                             if (precio != null) {
                                 producto.setPrecio(precio);
@@ -96,6 +100,7 @@ public class ListaProductosActivity extends Activity {
                         }
 
                         adaptador.notifyDataSetChanged();
+                        mostrarMensajeSiEstaVacia();
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
@@ -107,5 +112,14 @@ public class ListaProductosActivity extends Activity {
                                 Toast.LENGTH_SHORT).show();
                     }
                 });
+    }
+
+    private void mostrarMensajeSiEstaVacia() {
+
+        if (productos.isEmpty()) {
+            textoVacio.setVisibility(View.VISIBLE);
+        } else {
+            textoVacio.setVisibility(View.GONE);
+        }
     }
 }

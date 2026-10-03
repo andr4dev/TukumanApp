@@ -11,6 +11,14 @@ public class Producto {
     public Producto() {
     }
 
+    public Producto(String id, String nombre, String categoria, double precio, String descripcion) {
+        this.id = id;
+        this.nombre = nombre;
+        this.categoria = categoria;
+        this.precio = precio;
+        this.descripcion = descripcion;
+    }
+
     public String getId() {
         return id;
     }
