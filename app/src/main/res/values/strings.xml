@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">TukumanApp</string>
+
+    <!-- Categorias del menu del restaurante -->
+    <string-array name="categorias">
+        <item>Hamburguesas</item>
+        <item>Cócteles</item>
+        <item>Alitas</item>
+        <item>Papas</item>
+        <item>Combos</item>
+        <item>Bebidas</item>
+    </string-array>
+
 </resources>

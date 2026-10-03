@@ -4,7 +4,9 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnFailureListener;
@@ -20,7 +22,7 @@ public class ProductoActivity extends Activity {
     private FirebaseFirestore db;
 
     private EditText campoNombre;
-    private EditText campoCategoria;
+    private Spinner campoCategoria;
     private EditText campoPrecio;
     private EditText campoDescripcion;
     private Button botonGuardar;
@@ -34,6 +36,14 @@ public class ProductoActivity extends Activity {
 
         campoNombre = findViewById(R.id.campoNombre);
         campoCategoria = findViewById(R.id.campoCategoria);
+
+        // Llenamos el spinner con las categorias de strings.xml
+        ArrayAdapter<CharSequence> adaptadorCategorias = ArrayAdapter.createFromResource(this,
+                R.array.categorias,
+                android.R.layout.simple_spinner_item);
+
+        adaptadorCategorias.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        campoCategoria.setAdapter(adaptadorCategorias);
         campoPrecio = findViewById(R.id.campoPrecio);
         campoDescripcion = findViewById(R.id.campoDescripcion);
         botonGuardar = findViewById(R.id.botonGuardar);
@@ -49,7 +59,7 @@ public class ProductoActivity extends Activity {
     private void guardarProducto() {
 
         String nombre = campoNombre.getText().toString().trim();
-        String categoria = campoCategoria.getText().toString().trim();
+        String categoria = campoCategoria.getSelectedItem().toString();
         String textoPrecio = campoPrecio.getText().toString().trim();
         String descripcion = campoDescripcion.getText().toString().trim();
 
@@ -105,7 +115,6 @@ public class ProductoActivity extends Activity {
 
     private void limpiarCampos() {
         campoNombre.setText("");
-        campoCategoria.setText("");
         campoPrecio.setText("");
         campoDescripcion.setText("");
     }
