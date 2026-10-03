@@ -50,4 +50,10 @@ public class Producto {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
+
+    // Esto es lo que se muestra en la lista de productos
+    @Override
+    public String toString() {
+        return nombre + "\n" + categoria + " - $" + precio + "\n" + descripcion;
+    }
 }

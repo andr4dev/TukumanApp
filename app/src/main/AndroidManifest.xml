@@ -10,6 +10,10 @@
         android:theme="@style/Theme.TukumanApp">
 
         <activity
+            android:name=".ListaProductosActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ProductoActivity"
             android:exported="false" />
 
