@@ -1,6 +1,7 @@
 package com.alexander.tukumanapp;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -54,6 +55,10 @@ public class MainActivity extends Activity {
                             Toast.makeText(MainActivity.this,
                                     "Bienvenido Administrador",
                                     Toast.LENGTH_SHORT).show();
+
+                            Intent intent = new Intent(MainActivity.this, HomeActivity.class);
+                            startActivity(intent);
+                            finish();
 
                         } else {
 
