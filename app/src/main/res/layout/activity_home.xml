@@ -12,6 +12,7 @@
         android:text="Panel Administrador"
         android:textSize="24sp"
         android:textStyle="bold"
+        android:textColor="@color/negro"
         android:gravity="center"
         android:layout_marginBottom="30dp" />
 
@@ -20,6 +21,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Registrar Producto"
+        android:textColor="@color/blanco"
+        android:backgroundTint="@color/naranja"
         android:layout_marginBottom="10dp" />
 
     <Button
@@ -27,12 +30,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Ver Productos"
+        android:textColor="@color/blanco"
+        android:backgroundTint="@color/naranja"
         android:layout_marginBottom="10dp" />
 
     <Button
         android:id="@+id/botonCerrarSesion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Cerrar Sesión" />
+        android:text="Cerrar Sesión"
+        android:textColor="@color/blanco"
+        android:backgroundTint="@color/negro" />
 
 </LinearLayout>

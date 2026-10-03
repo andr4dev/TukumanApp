@@ -12,6 +12,7 @@
         android:text="Tukuman Resto-Bar"
         android:textSize="26sp"
         android:textStyle="bold"
+        android:textColor="@color/negro"
         android:gravity="center" />
 
     <TextView
@@ -19,6 +20,7 @@
         android:layout_height="wrap_content"
         android:text="Ingreso del administrador"
         android:textSize="16sp"
+        android:textColor="@color/gris"
         android:gravity="center"
         android:layout_marginBottom="30dp" />
 
@@ -42,6 +44,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="INGRESAR"
+        android:textColor="@color/blanco"
+        android:backgroundTint="@color/naranja"
         android:layout_marginTop="25dp" />
 
 </LinearLayout>
