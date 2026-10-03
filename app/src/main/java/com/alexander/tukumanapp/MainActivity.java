@@ -1,0 +1,67 @@
+package com.alexander.tukumanapp;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+
+public class MainActivity extends Activity {
+
+    private FirebaseAuth auth;
+
+    private EditText campoCorreo;
+    private EditText campoPassword;
+    private Button botonIngresar;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        auth = FirebaseAuth.getInstance();
+
+        campoCorreo = findViewById(R.id.campoCorreo);
+        campoPassword = findViewById(R.id.campoPassword);
+        botonIngresar = findViewById(R.id.botonIngresar);
+
+        botonIngresar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                iniciarSesion();
+            }
+        });
+    }
+
+    private void iniciarSesion() {
+
+        String correo = campoCorreo.getText().toString().trim();
+        String password = campoPassword.getText().toString().trim();
+
+        auth.signInWithEmailAndPassword(correo, password)
+                .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(Task<AuthResult> resultado) {
+
+                        if (resultado.isSuccessful()) {
+
+                            Toast.makeText(MainActivity.this,
+                                    "Bienvenido Administrador",
+                                    Toast.LENGTH_SHORT).show();
+
+                        } else {
+
+                            Toast.makeText(MainActivity.this,
+                                    "Correo o contraseña incorrectos",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+    }
+}
