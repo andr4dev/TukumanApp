@@ -1,6 +1,8 @@
 package com.alexander.tukumanapp;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -60,7 +62,7 @@ public class EditarProductoActivity extends Activity {
         botonEliminar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                eliminarProducto();
+                preguntarSiElimina();
             }
         });
     }
@@ -115,6 +117,24 @@ public class EditarProductoActivity extends Activity {
                                 Toast.LENGTH_SHORT).show();
                     }
                 });
+    }
+
+    // Mostramos un mensaje para que no borren un producto sin querer
+    private void preguntarSiElimina() {
+
+        AlertDialog.Builder dialogo = new AlertDialog.Builder(this);
+        dialogo.setTitle("Eliminar producto");
+        dialogo.setMessage("¿Seguro que desea eliminar este producto?");
+
+        dialogo.setPositiveButton("Si", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                eliminarProducto();
+            }
+        });
+
+        dialogo.setNegativeButton("No", null);
+        dialogo.show();
     }
 
     private void eliminarProducto() {
