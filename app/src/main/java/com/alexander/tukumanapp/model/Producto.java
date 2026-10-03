@@ -62,6 +62,6 @@ public class Producto {
     // Esto es lo que se muestra en la lista de productos
     @Override
     public String toString() {
-        return nombre + "\n" + categoria + " - $" + precio + "\n" + descripcion;
+        return nombre + "\n" + categoria + " - $" + String.format("%.2f", precio) + "\n" + descripcion;
     }
 }
