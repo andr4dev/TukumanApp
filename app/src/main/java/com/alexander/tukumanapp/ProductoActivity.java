@@ -13,6 +13,7 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -94,11 +95,51 @@ public class ProductoActivity extends Activity {
             return;
         }
 
-        Map<String, Object> datos = new HashMap<>();
+        final Map<String, Object> datos = new HashMap<>();
         datos.put("nombre", nombre);
         datos.put("categoria", categoria);
         datos.put("precio", precio);
         datos.put("descripcion", descripcion);
+
+        // Apagamos el boton para que no lo puedan presionar dos veces
+        // mientras se esta guardando el producto
+        botonGuardar.setEnabled(false);
+
+        // Antes de guardar buscamos si ya hay un producto con el mismo nombre
+        db.collection("productos")
+                .whereEqualTo("nombre", nombre)
+                .get()
+                .addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+                    @Override
+                    public void onSuccess(QuerySnapshot resultado) {
+
+                        if (!resultado.isEmpty()) {
+
+                            Toast.makeText(ProductoActivity.this,
+                                    "Ya existe un producto con ese nombre",
+                                    Toast.LENGTH_SHORT).show();
+
+                            botonGuardar.setEnabled(true);
+                            return;
+                        }
+
+                        guardarEnFirestore(datos);
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(Exception e) {
+
+                        Toast.makeText(ProductoActivity.this,
+                                "Error al revisar los productos",
+                                Toast.LENGTH_SHORT).show();
+
+                        botonGuardar.setEnabled(true);
+                    }
+                });
+    }
+
+    private void guardarEnFirestore(Map<String, Object> datos) {
 
         db.collection("productos")
                 .add(datos)
@@ -111,6 +152,7 @@ public class ProductoActivity extends Activity {
                                 Toast.LENGTH_SHORT).show();
 
                         limpiarCampos();
+                        botonGuardar.setEnabled(true);
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
@@ -120,6 +162,8 @@ public class ProductoActivity extends Activity {
                         Toast.makeText(ProductoActivity.this,
                                 "Error al guardar",
                                 Toast.LENGTH_SHORT).show();
+
+                        botonGuardar.setEnabled(true);
                     }
                 });
     }
