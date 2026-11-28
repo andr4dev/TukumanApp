@@ -8,7 +8,7 @@
 | Docente | Mag. Ing. José Antonio Castro Flores |
 | Equipo | Penagos Correa, Andrés Felipe · Inche Delgado, Alexander Moises |
 | Empresa | Tukuman Resto-Bar |
-| Representante | Elmer Varaes — Gerente |
+| Representante | Eimer Vara Esteban — Gerente General, Tukuman Brothers SAC |
 | Proceso planteado | Gestión de comandas, cobro y almacén |
 | Fecha | 28 / 11 / 2026 |
 

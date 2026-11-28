@@ -9,7 +9,7 @@ Basado en **IEEE 830 / ISO/IEC/IEEE 29148**
 | Nombre del sistema | TukumanApp — Sistema de Gestión de Salón, Cocina y Almacén |
 | Proyecto / Curso | Programación Móvil |
 | Empresa seleccionada | Tukuman Resto-Bar |
-| Representante de la empresa | Elmer Varaes — Gerente |
+| Representante de la empresa | Eimer Vara Esteban — Gerente General, Tukuman Brothers SAC |
 | Rubro | Restaurantes y bares (servicio de alimentos y bebidas) |
 | Versión del documento | v1.0 |
 | Fecha | 28 / 11 / 2026 |
