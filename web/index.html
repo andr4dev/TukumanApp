@@ -429,38 +429,17 @@
         <div style="margin-top:30px">
             <div class="marco-video">
 
-                <!-- ====================================================
-                     PEGAR AQUÍ EL VIDEO
-                     Borra el <div class="sustituto"> de abajo y descomenta
-                     el iframe, cambiando ID_DEL_VIDEO.
-                     Si el enlace es youtube.com/watch?v=AbCdEf12345
-                     entonces ID_DEL_VIDEO es AbCdEf12345
-                     ==================================================== -->
-
-                <!--
-                <iframe src="https://www.youtube.com/embed/ID_DEL_VIDEO"
-                        title="Entrevista al responsable del Tukuman Resto-Bar"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
-                        allowfullscreen></iframe>
-                -->
-
-                <div class="sustituto">
-                    <svg class="ico" viewBox="0 0 24 24"><use href="#i-play"/></svg>
-                    Espacio reservado para el video de la entrevista
-                </div>
+                <video controls preload="metadata"
+                       poster="video-poster.jpg"
+                       playsinline>
+                    <source src="video-tukuman.mp4" type="video/mp4">
+                    Su navegador no puede reproducir el video.
+                    <a href="video-tukuman.mp4">Descárguelo aquí</a>.
+                </video>
 
             </div>
         </div>
 
-        <div class="por-completar">
-            <svg class="ico" viewBox="0 0 24 24"><use href="#i-aviso"/></svg>
-            <div>
-                <strong>Por completar:</strong> pegar el enlace del video. Si está
-                en Google Drive, usar
-                <code>https://drive.google.com/file/d/ID/preview</code> como
-                <code>src</code> y poner el archivo como «cualquiera con el enlace».
-            </div>
-        </div>
     </div>
 </section>
 
