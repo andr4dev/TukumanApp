@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Historial de comandas con filtro por estado. Solo de consulta: las envia
+     el mozo y las trabaja cocina -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/fondo_encabezado"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="50dp"
+        android:paddingBottom="26dp">
+
+        <TextView
+            style="@style/TituloClaro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Comandas" />
+
+        <TextView
+            android:id="@+id/textoResumen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="13sp"
+            android:textColor="#B3FFFFFF"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/tarjeta"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:layout_marginTop="-16dp"
+        android:padding="18dp">
+
+        <TextView
+            style="@style/RotuloSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="FILTRAR POR ESTADO" />
+        <Spinner
+            android:id="@+id/campoEstado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textoVacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No hay comandas registradas"
+        style="@style/Subtitulo"
+        android:gravity="center"
+        android:paddingTop="30dp"
+        android:paddingBottom="30dp" />
+
+    <ListView
+        android:id="@+id/listaComandas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:clipToPadding="false"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="16dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="18dp">
+
+        <Button
+            android:id="@+id/botonVolver"
+            style="@style/Boton.Secundario"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Volver" />
+        <Button
+            android:id="@+id/botonActualizar"
+            style="@style/Boton.Primario"
+            android:layout_width="0dp"
+            android:layout_weight="1.4"
+            android:layout_height="wrap_content"
+            android:text="Actualizar"
+            android:layout_marginLeft="10dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

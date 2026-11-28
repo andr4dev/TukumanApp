@@ -1,43 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Categorias de la carta. Se toca una para eliminarla -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:paddingLeft="25dp"
-    android:paddingRight="25dp"
-    android:paddingTop="60dp"
-    android:paddingBottom="25dp">
+    android:orientation="vertical">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Categorías"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="@color/negro" />
+        android:orientation="vertical"
+        android:background="@drawable/fondo_encabezado"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="50dp"
+        android:paddingBottom="26dp">
 
-    <TextView
+        <TextView
+            style="@style/TituloClaro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Categorías" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Toque una categoría para eliminarla"
+            android:textSize="13sp"
+            android:textColor="#B3FFFFFF"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Estas son las categorías del menú"
-        android:textSize="14sp"
-        android:textColor="@color/gris"
-        android:layout_marginBottom="15dp" />
+        android:orientation="vertical"
+        android:background="@drawable/tarjeta"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:layout_marginTop="-16dp"
+        android:padding="18dp">
+
+        <TextView
+            style="@style/RotuloSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CATEGORÍA NUEVA" />
+        <EditText
+            android:id="@+id/campoNombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre de la categoría" />
+        <Button
+            android:id="@+id/botonAgregar"
+            style="@style/Boton.Primario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Agregar categoría"
+            android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textoVacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No hay categorías registradas"
+        style="@style/Subtitulo"
+        android:gravity="center"
+        android:paddingTop="30dp"
+        android:paddingBottom="30dp" />
 
     <ListView
         android:id="@+id/listaCategorias"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:clipToPadding="false"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="16dp" />
 
     <Button
         android:id="@+id/botonVolver"
+        style="@style/Boton.Secundario"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="VOLVER"
-        android:textColor="@color/blanco"
-        android:backgroundTint="@color/negro"
-        android:layout_marginTop="10dp" />
-
+        android:text="Volver"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="18dp" />
 
 </LinearLayout>

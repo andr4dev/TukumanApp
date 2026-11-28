@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "936856806419",
-    "project_id": "tukumanapp",
-    "storage_bucket": "tukumanapp.firebasestorage.app"
+    "project_number": "824274981749",
+    "project_id": "pmovil-aab36",
+    "storage_bucket": "pmovil-aab36.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:936856806419:android:62779cc9fffe1330364be6",
+        "mobilesdk_app_id": "1:824274981749:android:75f8387805f6a11b8cb93c",
         "android_client_info": {
           "package_name": "com.alexander.tukumanapp"
         }
@@ -15,7 +15,121 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDkdKpbAXVKJxVjfgGVuxW_DRwi1FEviCE"
+          "current_key": "AIzaSyDh5GSH5nWZHK66smr0Zv8-f77jTD_T5BA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:824274981749:android:8ed1f9ca79e1cbba8cb93c",
+        "android_client_info": {
+          "package_name": "com.tukuman"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDh5GSH5nWZHK66smr0Zv8-f77jTD_T5BA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:824274981749:android:72643e896c60de778cb93c",
+        "android_client_info": {
+          "package_name": "com.tukuman.restobar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDh5GSH5nWZHK66smr0Zv8-f77jTD_T5BA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:824274981749:android:b366d95a79e70b708cb93c",
+        "android_client_info": {
+          "package_name": "uch.afpc.ejercicio1firebaseautenticacion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDh5GSH5nWZHK66smr0Zv8-f77jTD_T5BA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:824274981749:android:53d5597598b927b38cb93c",
+        "android_client_info": {
+          "package_name": "uch.afpc.labfirebase.caso1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDh5GSH5nWZHK66smr0Zv8-f77jTD_T5BA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:824274981749:android:6d1eada7390f02fa8cb93c",
+        "android_client_info": {
+          "package_name": "uch.afpc.labfirebase.caso1_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDh5GSH5nWZHK66smr0Zv8-f77jTD_T5BA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:824274981749:android:21c03a4e43f808d08cb93c",
+        "android_client_info": {
+          "package_name": "uch.afpc.labfirebase.caso2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDh5GSH5nWZHK66smr0Zv8-f77jTD_T5BA"
         }
       ],
       "services": {

@@ -1,10 +1,10 @@
 package com.alexander.tukumanapp;
 
-import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
@@ -13,12 +13,16 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
+import com.alexander.tukumanapp.model.Categoria;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-public class ProductoActivity extends Activity {
+public class ProductoActivity extends PantallaBase {
 
     private FirebaseFirestore db;
 
@@ -26,9 +30,13 @@ public class ProductoActivity extends Activity {
     private Spinner campoCategoria;
     private EditText campoPrecio;
     private EditText campoDescripcion;
+    private CheckBox campoDisponible;
     private Button botonGuardar;
 
     private Button botonVolver;
+
+    private ArrayList<Categoria> categorias;
+    private ArrayAdapter<Categoria> adaptadorCategorias;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,20 +45,26 @@ public class ProductoActivity extends Activity {
 
         db = FirebaseFirestore.getInstance();
 
+        if (!exigir(Sesion.esAdmin(), "Solo el administrador puede registrar productos")) {
+            return;
+        }
+
         campoNombre = findViewById(R.id.campoNombre);
         campoCategoria = findViewById(R.id.campoCategoria);
+        campoPrecio = findViewById(R.id.campoPrecio);
+        campoDescripcion = findViewById(R.id.campoDescripcion);
+        campoDisponible = findViewById(R.id.campoDisponible);
+        botonGuardar = findViewById(R.id.botonGuardar);
+        botonVolver = findViewById(R.id.botonVolver);
 
-        // Llenamos el spinner con las categorias de strings.xml
-        ArrayAdapter<CharSequence> adaptadorCategorias = ArrayAdapter.createFromResource(this,
-                R.array.categorias,
-                android.R.layout.simple_spinner_item);
+        categorias = new ArrayList<>();
+
+        adaptadorCategorias = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item,
+                categorias);
 
         adaptadorCategorias.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         campoCategoria.setAdapter(adaptadorCategorias);
-        campoPrecio = findViewById(R.id.campoPrecio);
-        campoDescripcion = findViewById(R.id.campoDescripcion);
-        botonGuardar = findViewById(R.id.botonGuardar);
-        botonVolver = findViewById(R.id.botonVolver);
 
         // Con esto se cierra la pantalla y volvemos a la anterior
         botonVolver.setOnClickListener(new View.OnClickListener() {
@@ -68,12 +82,78 @@ public class ProductoActivity extends Activity {
         });
     }
 
+    // Se recargan en onResume para que aparezcan las categorias nuevas
+    // que el administrador acaba de crear en la otra pantalla
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (cerrada()) {
+            return;
+        }
+
+        cargarCategorias();
+    }
+
+    private void cargarCategorias() {
+
+        db.collection("categorias")
+                .get()
+                .addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+                    @Override
+                    public void onSuccess(QuerySnapshot resultado) {
+
+                        categorias.clear();
+
+                        for (QueryDocumentSnapshot documento : resultado) {
+
+                            Categoria categoria = new Categoria();
+                            categoria.setId(documento.getId());
+                            categoria.setNombre(documento.getString("nombre"));
+
+                            categorias.add(categoria);
+                        }
+
+                        adaptadorCategorias.notifyDataSetChanged();
+
+                        // Sin categorias no se puede guardar porque el producto
+                        // quedaria sin saber a que parte del menu pertenece
+                        if (categorias.isEmpty()) {
+
+                            botonGuardar.setEnabled(false);
+
+                            Toast.makeText(ProductoActivity.this,
+                                    "Primero registre las categorías del menú",
+                                    Toast.LENGTH_LONG).show();
+                        } else {
+                            botonGuardar.setEnabled(true);
+                        }
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(Exception e) {
+
+                        Toast.makeText(ProductoActivity.this,
+                                "Error al cargar las categorías",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
+    }
+
     private void guardarProducto() {
 
         String nombre = campoNombre.getText().toString().trim();
-        String categoria = campoCategoria.getSelectedItem().toString();
         String textoPrecio = campoPrecio.getText().toString().trim();
         String descripcion = campoDescripcion.getText().toString().trim();
+
+        if (categorias.isEmpty() || campoCategoria.getSelectedItem() == null) {
+            Toast.makeText(this, "Primero registre las categorías del menú",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String categoria = campoCategoria.getSelectedItem().toString();
 
         if (nombre.isEmpty() || textoPrecio.isEmpty()) {
             Toast.makeText(this, "Complete los datos", Toast.LENGTH_SHORT).show();
@@ -100,6 +180,7 @@ public class ProductoActivity extends Activity {
         datos.put("categoria", categoria);
         datos.put("precio", precio);
         datos.put("descripcion", descripcion);
+        datos.put("disponible", campoDisponible.isChecked());
 
         // Apagamos el boton para que no lo puedan presionar dos veces
         // mientras se esta guardando el producto
@@ -172,5 +253,6 @@ public class ProductoActivity extends Activity {
         campoNombre.setText("");
         campoPrecio.setText("");
         campoDescripcion.setText("");
+        campoDisponible.setChecked(true);
     }
 }

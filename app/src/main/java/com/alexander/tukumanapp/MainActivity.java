@@ -1,6 +1,5 @@
 package com.alexander.tukumanapp;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -12,8 +11,9 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
-public class MainActivity extends Activity {
+public class MainActivity extends PantallaBase {
 
     private FirebaseAuth auth;
 
@@ -40,10 +40,46 @@ public class MainActivity extends Activity {
         });
     }
 
+    // Si la sesion de Firebase sigue abierta de la ultima vez, se entra
+    // directo sin volver a escribir la clave. En el turno de un mozo la
+    // aplicacion entra y sale de segundo plano muchas veces
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        if (auth.getCurrentUser() == null) {
+            return;
+        }
+
+        botonIngresar.setEnabled(false);
+        botonIngresar.setText("Entrando...");
+
+        Sesion.recuperar(new Sesion.Oyente() {
+            @Override
+            public void listo(boolean hay, String error) {
+
+                if (isFinishing()) {
+                    return;
+                }
+
+                if (hay) {
+                    entrar();
+                    return;
+                }
+
+                liberarFormulario();
+
+                if (error != null) {
+                    Toast.makeText(MainActivity.this, error, Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+    }
+
     private void iniciarSesion() {
 
         String correo = campoCorreo.getText().toString().trim();
-        String password = campoPassword.getText().toString().trim();
+        String password = campoPassword.getText().toString();
 
         // Validamos antes de mandar los datos a Firebase
         if (correo.isEmpty() || password.isEmpty()) {
@@ -52,25 +88,24 @@ public class MainActivity extends Activity {
         }
 
         botonIngresar.setEnabled(false);
+        botonIngresar.setText("Entrando...");
 
         auth.signInWithEmailAndPassword(correo, password)
                 .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                     @Override
                     public void onComplete(Task<AuthResult> resultado) {
 
-                        botonIngresar.setEnabled(true);
+                        if (isFinishing()) {
+                            return;
+                        }
 
                         if (resultado.isSuccessful()) {
 
-                            Toast.makeText(MainActivity.this,
-                                    "Bienvenido Administrador",
-                                    Toast.LENGTH_SHORT).show();
-
-                            Intent intent = new Intent(MainActivity.this, HomeActivity.class);
-                            startActivity(intent);
-                            finish();
+                            buscarDatosDelTrabajador();
 
                         } else {
+
+                            liberarFormulario();
 
                             Toast.makeText(MainActivity.this,
                                     "Correo o contraseña incorrectos",
@@ -78,5 +113,54 @@ public class MainActivity extends Activity {
                         }
                     }
                 });
+    }
+
+    private void buscarDatosDelTrabajador() {
+
+        FirebaseUser usuario = auth.getCurrentUser();
+
+        if (usuario == null) {
+            liberarFormulario();
+            return;
+        }
+
+        Sesion.buscarFicha(usuario, new Sesion.Oyente() {
+            @Override
+            public void listo(boolean hay, String error) {
+
+                if (isFinishing()) {
+                    return;
+                }
+
+                if (hay) {
+                    entrar();
+                    return;
+                }
+
+                liberarFormulario();
+
+                Toast.makeText(MainActivity.this,
+                        error == null ? "No se pudo iniciar sesión" : error,
+                        Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void entrar() {
+
+        Toast.makeText(this,
+                "Bienvenido " + Sesion.getNombre(),
+                Toast.LENGTH_SHORT).show();
+
+        campoPassword.setText("");
+        liberarFormulario();
+
+        startActivity(new Intent(MainActivity.this, HomeActivity.class));
+        finish();
+    }
+
+    private void liberarFormulario() {
+        botonIngresar.setEnabled(true);
+        botonIngresar.setText("Ingresar");
     }
 }

@@ -1,14 +1,14 @@
 <resources>
-    <string name="app_name">TukumanApp</string>
+    <!-- Es el nombre que se ve bajo el icono, en el cajon de aplicaciones -->
+    <string name="app_name">Tukuman Resto-Bar</string>
 
-    <!-- Categorias del menu del restaurante -->
+    <!-- Secciones de la carta impresa del restaurante -->
     <string-array name="categorias">
         <item>Hamburguesas</item>
-        <item>Cócteles</item>
+        <item>Salchi - Chicken</item>
         <item>Alitas</item>
-        <item>Papas</item>
-        <item>Combos</item>
-        <item>Bebidas</item>
+        <item>Piqueos</item>
+        <item>Cócteles</item>
     </string-array>
 
 </resources>

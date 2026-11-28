@@ -1,59 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Ingreso. Cabecera oscura con el logo y, sobre ella, la tarjeta blanca
+     con el formulario: asi el logo del local es lo primero que se ve -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center_vertical"
-    android:padding="30dp">
+    android:fillViewport="true">
 
-    <ImageView
-        android:layout_width="160dp"
-        android:layout_height="160dp"
-        android:layout_gravity="center"
-        android:src="@drawable/logo_tukuman"
-        android:contentDescription="Logo del Tukuman"
-        android:layout_marginBottom="20dp" />
-
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Tukuman Resto-Bar"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:textColor="@color/negro"
-        android:gravity="center" />
+        android:orientation="vertical">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Ingreso del administrador"
-        android:textSize="16sp"
-        android:textColor="@color/gris"
-        android:gravity="center"
-        android:layout_marginBottom="30dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/fondo_encabezado"
+            android:paddingTop="64dp"
+            android:paddingBottom="46dp">
 
-    <EditText
-        android:id="@+id/campoCorreo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Correo"
-        android:inputType="textEmailAddress" />
+            <ImageView
+                android:layout_width="124dp"
+                android:layout_height="124dp"
+                android:src="@drawable/logo_tukuman"
+                android:contentDescription="Logo del Tukuman Resto-Bar" />
 
-    <EditText
-        android:id="@+id/campoPassword"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Contraseña"
-        android:inputType="textPassword"
-        android:layout_marginTop="10dp" />
+            <TextView
+                style="@style/TituloClaro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tukuman Resto-Bar"
+                android:layout_marginTop="18dp" />
 
-    <Button
-        android:id="@+id/botonIngresar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="INGRESAR"
-        android:textColor="@color/blanco"
-        android:backgroundTint="@color/naranja"
-        android:layout_marginTop="25dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gestión del salón, la cocina y el almacén"
+                android:textSize="13sp"
+                android:textColor="#B3FFFFFF"
+                android:layout_marginTop="6dp" />
 
-</LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/tarjeta"
+            android:layout_marginLeft="22dp"
+            android:layout_marginRight="22dp"
+            android:layout_marginTop="-26dp"
+            android:padding="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ingreso del personal"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="@color/texto_fuerte" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Use el correo que le entregó el administrador"
+                style="@style/Subtitulo"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="20dp" />
+
+            <EditText
+                android:id="@+id/campoCorreo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Correo"
+                android:inputType="textEmailAddress" />
+
+            <EditText
+                android:id="@+id/campoPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Contraseña"
+                android:inputType="textPassword"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/botonIngresar"
+                style="@style/Boton.Primario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ingresar"
+                android:layout_marginTop="22dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tukuman Resto-Bar · Prototipo académico"
+            android:textSize="11sp"
+            android:textColor="@color/gris"
+            android:gravity="center"
+            android:paddingTop="26dp"
+            android:paddingBottom="22dp" />
+
+    </LinearLayout>
+
+</ScrollView>

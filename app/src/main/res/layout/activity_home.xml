@@ -1,54 +1,195 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Menu principal. Cada acceso es una fila con su icono, agrupadas por el
+     momento en que se usan: salon, operacion y configuracion del negocio.
+     Los botones siguen siendo Button porque HomeActivity los busca como tales -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center_vertical"
-    android:padding="30dp">
+    android:orientation="vertical">
 
-    <TextView
+    <!-- Cabecera oscura con el nombre del local y quien esta conectado -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Panel Administrador"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="@color/negro"
-        android:gravity="center"
-        android:layout_marginBottom="30dp" />
+        android:orientation="vertical"
+        android:background="@drawable/fondo_encabezado"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="52dp"
+        android:paddingBottom="26dp">
 
-    <Button
-        android:id="@+id/botonRegistrar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Registrar Producto"
-        android:textColor="@color/blanco"
-        android:backgroundTint="@color/naranja"
-        android:layout_marginBottom="10dp" />
+        <TextView
+            android:id="@+id/textoTitulo"
+            style="@style/TituloClaro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tukuman Resto-Bar" />
 
-    <Button
-        android:id="@+id/botonVerProductos"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Ver Productos"
-        android:textColor="@color/blanco"
-        android:backgroundTint="@color/naranja"
-        android:layout_marginBottom="10dp" />
+        <View
+            android:layout_width="42dp"
+            android:layout_height="4dp"
+            android:background="@drawable/encabezado"
+            android:layout_marginTop="10dp" />
 
-    <Button
-        android:id="@+id/botonCategorias"
+        <TextView
+            android:id="@+id/textoSesion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="#B3FFFFFF"
+            android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Categorías"
-        android:textColor="@color/blanco"
-        android:backgroundTint="@color/naranja"
-        android:layout_marginBottom="10dp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="22dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ATENCIÓN: lo que usan el mozo y el encargado en el salón -->
+            <TextView
+                android:id="@+id/tituloAtencion"
+                style="@style/RotuloSeccion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ATENCIÓN" />
+            <Button
+                android:id="@+id/botonNuevaComanda"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nueva comanda"
+                android:drawableLeft="@drawable/ic_comanda" />
+            <Button
+                android:id="@+id/botonTiquetera"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tiquetera (cocina)"
+                android:drawableLeft="@drawable/ic_tiquetera" />
+            <Button
+                android:id="@+id/botonCaja"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Caja"
+                android:drawableLeft="@drawable/ic_caja" />
+            <Button
+                android:id="@+id/botonComandas"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Historial de comandas"
+                android:drawableLeft="@drawable/ic_historial" />
+
+            <!-- OPERACIÓN: almacén, mesas, horarios y reportes -->
+            <TextView
+                android:id="@+id/tituloOperacion"
+                style="@style/RotuloSeccion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="OPERACIÓN"
+                android:layout_marginTop="14dp" />
+            <Button
+                android:id="@+id/botonAlmacen"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Almacén"
+                android:drawableLeft="@drawable/ic_almacen" />
+            <Button
+                android:id="@+id/botonMesas"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mesas"
+                android:drawableLeft="@drawable/ic_mesas" />
+            <Button
+                android:id="@+id/botonHorarios"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Horarios del personal"
+                android:drawableLeft="@drawable/ic_horarios" />
+            <Button
+                android:id="@+id/botonReportes"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Reportes"
+                android:drawableLeft="@drawable/ic_reportes" />
+
+            <!-- CARTA Y PERSONAL: solo el administrador -->
+            <TextView
+                android:id="@+id/tituloAdmin"
+                style="@style/RotuloSeccion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="CARTA Y PERSONAL"
+                android:layout_marginTop="14dp" />
+            <Button
+                android:id="@+id/botonVerProductos"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ver productos"
+                android:drawableLeft="@drawable/ic_productos" />
+            <Button
+                android:id="@+id/botonRegistrar"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Registrar producto"
+                android:drawableLeft="@drawable/ic_productos" />
+            <Button
+                android:id="@+id/botonCategorias"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Categorías"
+                android:drawableLeft="@drawable/ic_carta" />
+            <Button
+                android:id="@+id/botonCarta"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cargar carta"
+                android:drawableLeft="@drawable/ic_carta" />
+            <Button
+                android:id="@+id/botonPersonal"
+                style="@style/FilaMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Personal"
+                android:drawableLeft="@drawable/ic_personal" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="12dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
 
     <Button
         android:id="@+id/botonCerrarSesion"
+        style="@style/Boton.Secundario"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Cerrar Sesión"
-        android:textColor="@color/blanco"
-        android:backgroundTint="@color/negro" />
+        android:text="Cerrar sesión"
+        android:drawableLeft="@drawable/ic_salir"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="18dp" />
 
 </LinearLayout>

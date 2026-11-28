@@ -6,8 +6,59 @@
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="Tukuman Resto-Bar"
+        android:label="@string/app_name"
         android:theme="@style/Theme.TukumanApp">
+
+        <activity
+            android:name=".NuevaComandaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".TiqueteraActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CajaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AlmacenActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".MovimientosActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".HorariosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".CartaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ReportesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ComandasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MesasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RegistrarEmpleadoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PersonalActivity"
+            android:exported="false" />
 
         <activity
             android:name=".CategoriaActivity"

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Historial de ingresos y salidas del almacen, con filtro por tipo -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/fondo_encabezado"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="50dp"
+        android:paddingBottom="26dp">
+
+        <TextView
+            style="@style/TituloClaro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Movimientos" />
+
+        <TextView
+            android:id="@+id/textoResumen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ingresos y salidas del almacén"
+            android:textSize="13sp"
+            android:textColor="#B3FFFFFF"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/tarjeta"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:layout_marginTop="-16dp"
+        android:padding="18dp">
+
+        <TextView
+            style="@style/RotuloSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="FILTRAR" />
+
+        <Spinner
+            android:id="@+id/filtroSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textoVacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No hay movimientos registrados"
+        style="@style/Subtitulo"
+        android:gravity="center"
+        android:paddingTop="34dp"
+        android:paddingBottom="34dp" />
+
+    <ListView
+        android:id="@+id/listaMovimientos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:clipToPadding="false"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="16dp" />
+
+    <Button
+        android:id="@+id/botonVolver"
+        style="@style/Boton.Secundario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Volver"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="18dp" />
+
+</LinearLayout>

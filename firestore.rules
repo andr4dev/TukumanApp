@@ -1,0 +1,133 @@
+rules_version = '2';
+
+// Reglas de Cloud Firestore para Tukuman Resto-Bar.
+// Pegarlas en la consola de Firebase: Firestore Database > Reglas > Publicar.
+//
+// La version anterior daba lectura y escritura sobre todo a cualquier
+// cuenta con sesion abierta. Eso dejaba dos agujeros grandes:
+//
+//   1. Una mesera podia abrir su propia ficha de empleado y cambiarse el
+//      rol a ADMINISTRADOR. El menu de la aplicacion se arma con ese rol,
+//      asi que con eso se abria el local entero.
+//   2. Cualquiera podia borrar las comandas o la carta, aunque su pantalla
+//      no tuviera el boton para hacerlo. Esconder un boton no protege nada:
+//      quien tenga el correo y la clave puede hablar con Firestore directo.
+//
+// Ahora el rol se lee de la ficha del empleado, del lado del servidor, y la
+// propia ficha es de solo lectura para su dueno.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function conectado() {
+      return request.auth != null;
+    }
+
+    function ficha() {
+      return get(/databases/$(database)/documents/empleados/$(request.auth.uid)).data;
+    }
+
+    // Sin ficha no hay permisos. Una cuenta creada a mano en la consola de
+    // Firebase no puede hacer nada hasta que el administrador la registre
+    function esPersonal() {
+      return conectado()
+          && exists(/databases/$(database)/documents/empleados/$(request.auth.uid))
+          && ficha().activo == true;
+    }
+
+    function rol() {
+      return esPersonal() ? ficha().rol : '';
+    }
+
+    function esAdmin() {
+      return rol() == 'ADMINISTRADOR';
+    }
+
+    // El encargado lleva el almacen, los horarios y los reportes
+    function administra() {
+      return rol() == 'ADMINISTRADOR' || rol() == 'ENCARGADO';
+    }
+
+    function atiendeMesas() {
+      return rol() == 'ADMINISTRADOR' || rol() == 'ENCARGADO' || rol() == 'MESERA';
+    }
+
+    function trabajaEnCocina() {
+      return rol() == 'ADMINISTRADOR' || rol() == 'COCINA';
+    }
+
+    // ---------- Personal ----------
+
+    // Cada quien lee su propia ficha para saber con que rol entra, pero
+    // nadie se la edita: el rol y el campo activo los pone el administrador.
+    //
+    // El encargado necesita leer la lista completa para armar los horarios
+    // y para los reportes de personal
+    match /empleados/{id} {
+      allow read:  if administra() || (conectado() && request.auth.uid == id);
+      allow write: if esAdmin();
+    }
+
+    match /turnos/{id} {
+      allow read:  if esPersonal();
+      allow write: if administra();
+    }
+
+    // ---------- Carta y configuracion del local ----------
+
+    // Todo el personal necesita leer la carta para tomar un pedido,
+    // pero solo el administrador la cambia
+    match /productos/{id} {
+      allow read:  if esPersonal();
+      allow write: if esAdmin();
+    }
+
+    match /categorias/{id} {
+      allow read:  if esPersonal();
+      allow write: if esAdmin();
+    }
+
+    // Las mesas las crea el encargado, pero el mozo y la caja tienen que
+    // poder marcarlas ocupadas y libres al enviar y al cobrar
+    match /mesas/{id} {
+      allow read:   if esPersonal();
+      allow create: if administra();
+      allow delete: if administra();
+      allow update: if administra() || atiendeMesas();
+    }
+
+    // ---------- Comandas ----------
+
+    // El mozo abre la comanda, cocina le cambia el estado y la caja la
+    // cobra. Borrar una comanda cobrada seria borrar la venta del dia,
+    // asi que eso queda solo para el administrador
+    match /comandas/{id} {
+      allow read:   if esPersonal();
+      allow create: if atiendeMesas();
+      allow update: if atiendeMesas() || trabajaEnCocina() || administra();
+      allow delete: if esAdmin();
+    }
+
+    match /detalle_comanda/{id} {
+      allow read:   if esPersonal();
+      allow create: if atiendeMesas();
+      allow update: if atiendeMesas() || administra();
+      allow delete: if esAdmin();
+    }
+
+    // ---------- Almacen ----------
+
+    match /almacen/{id} {
+      allow read:  if esPersonal();
+      allow write: if administra();
+    }
+
+    // El historial de movimientos no se corrige: si alguien se equivoco al
+    // cargar stock, se registra el movimiento contrario
+    match /movimientos/{id} {
+      allow read:   if administra();
+      allow create: if administra();
+      allow update: if false;
+      allow delete: if esAdmin();
+    }
+  }
+}

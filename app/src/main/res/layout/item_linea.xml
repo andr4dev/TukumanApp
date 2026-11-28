@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linea del pedido: la cantidad en un recuadro, el producto y su subtotal -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/tarjeta"
+    android:padding="14dp"
+    android:layout_marginBottom="8dp">
+
+    <TextView
+        android:id="@+id/textoCantidad"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/icono_magenta"
+        android:gravity="center"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="@color/magenta" />
+
+    <TextView
+        android:id="@+id/textoNombre"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:textSize="15sp"
+        android:textColor="@color/texto_fuerte"
+        android:layout_marginLeft="14dp" />
+
+    <TextView
+        android:id="@+id/textoSubtotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="@color/texto_fuerte" />
+
+</LinearLayout>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nueva comanda. Arriba la tarjeta para armar la linea (mesa, producto y
+     cantidad) y abajo el pedido que se va acumulando con su total -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/fondo_encabezado"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="50dp"
+        android:paddingBottom="22dp">
+
+        <TextView
+            style="@style/TituloClaro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nueva comanda" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Elija la mesa y arme el pedido"
+            android:textSize="13sp"
+            android:textColor="#B3FFFFFF"
+            android:layout_marginTop="6dp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/tarjeta"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:layout_marginTop="-16dp"
+        android:padding="18dp">
+
+        <TextView
+            style="@style/RotuloSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MESA" />
+
+        <Spinner
+            android:id="@+id/mesaSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            style="@style/RotuloSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PRODUCTO"
+            android:layout_marginTop="14dp" />
+
+        <Spinner
+            android:id="@+id/productoSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp">
+
+            <EditText
+                android:id="@+id/campoCantidad"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:hint="Cantidad"
+                android:text="1"
+                android:inputType="number"
+                android:gravity="center" />
+
+            <Button
+                android:id="@+id/botonAgregar"
+                style="@style/Boton.Primario"
+                android:layout_width="0dp"
+                android:layout_weight="1.6"
+                android:layout_height="wrap_content"
+                android:text="Agregar"
+                android:layout_marginLeft="10dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textoPedido"
+        style="@style/RotuloSeccion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="PEDIDO"
+        android:layout_marginLeft="24dp"
+        android:layout_marginTop="20dp" />
+
+    <TextView
+        android:id="@+id/textoVacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Todavía no hay productos en el pedido"
+        style="@style/Subtitulo"
+        android:gravity="center"
+        android:paddingTop="26dp"
+        android:paddingBottom="26dp" />
+
+    <ListView
+        android:id="@+id/listaPedido"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:clipToPadding="false"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:scrollbarStyle="outsideOverlay" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/superficie"
+        android:paddingLeft="22dp"
+        android:paddingRight="22dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="18dp">
+
+        <TextView
+            android:id="@+id/textoTotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total: S/ 0.00"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/texto_fuerte"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/botonEnviar"
+            style="@style/Boton.Destacado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enviar a cocina" />
+
+        <Button
+            android:id="@+id/botonVolver"
+            style="@style/Boton.Secundario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Volver"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,91 +1,153 @@
 # TukumanApp
 
-Aplicacion Android para la administracion de productos de un resto-bar.
-Proyecto de la materia Programacion Movil.
+Sistema de gestión de salón, cocina y almacén para el **Tukuman Resto-Bar**.
+Proyecto de la materia Programación Móvil.
 
-## Tecnologias
+La aplicación conecta al mozo, la cocina y la caja: la comanda que se toma en la
+mesa aparece en la pantalla de cocina en segundos, y se cobra sin volver a
+escribirla.
+
+## Tecnologías
 
 - Java
-- Android (Activity + layouts XML)
-- Firebase Authentication (ingreso del administrador)
-- Firebase Firestore (base de datos de los productos)
+- Android (Activity + layouts XML), minSdk 24
+- Firebase Authentication (ingreso del personal, con rol)
+- Cloud Firestore (base de datos en tiempo real)
+- Reglas de seguridad de Firestore (permisos validados en el servidor)
+
+## Roles
+
+Cada empleado entra con su cuenta y ve solo las pantallas de su puesto.
+
+| Pantalla | Administrador | Encargado | Mesera | Cocina |
+|---|:---:|:---:|:---:|:---:|
+| Nueva comanda | ✓ | ✓ | ✓ | |
+| Tiquetera (cocina) | ✓ | | | ✓ |
+| Caja | ✓ | ✓ | | |
+| Comandas, Mesas, Almacén, Movimientos, Horarios, Reportes | ✓ | ✓ | | |
+| Ver productos | ✓ | ✓ | | |
+| Registrar/editar productos, Categorías, Carta, Personal | ✓ | | | |
 
 ## Funcionalidades
 
-- Ingreso del administrador con correo y contrasena
-- Registrar un producto (nombre, categoria, precio, descripcion)
-- Ver la lista de los productos guardados
-- Editar el nombre y el precio de un producto
-- Eliminar un producto (pregunta antes de borrar)
-- Ver las categorias del menu
-- Cerrar sesion
+**Salón y cocina**
+- Tomar la comanda por mesa, con el total calculado mientras se arma
+- Envío a cocina en una sola escritura atómica
+- Tiquetera en tiempo real: los tickets llegan solos, sin pulsar nada
+- Estados de la comanda: ENVIADA → EN COCINA → LISTA → COBRADA
+- Estado de cada mesa: libre u ocupada, actualizado al enviar y al cobrar
+
+**Caja**
+- Cuentas por cobrar en vivo y venta del día
+- Al cobrar se cierra la comanda y la mesa queda libre
+- Registro de quién cobró y a qué hora
+
+**Almacén**
+- Insumos con unidad, stock y stock mínimo
+- Avisos de agotado y por acabarse
+- Historial de movimientos, que no se puede alterar
+
+**Administración**
+- Carta: productos, categorías, precios y disponibilidad
+- Personal: alta de empleados con su rol, y cuentas que se pueden desactivar
+- Horarios y turnos
+- Reportes operativos
 
 ## Estructura del proyecto
 
 ```
 app/src/main/java/com/alexander/tukumanapp/
-    model/Producto.java              clase del modelo
-    MainActivity.java                pantalla de ingreso
-    HomeActivity.java                menu del administrador
-    ProductoActivity.java            registrar producto
-    ListaProductosActivity.java      lista de productos
-    EditarProductoActivity.java      editar y eliminar
-    CategoriaActivity.java           categorias del menu
+    model/          Empleado, Comanda, DetalleComanda, Producto, Mesa,
+                    Insumo, Movimiento, Turno, Categoria, Dinero
+    PantallaBase    control de permisos y ciclo de vida, común a todas
+    Sesion          empleado conectado y su rol
+    DetalleComandas carga de líneas de comanda por tandas
+    *Activity       las 18 pantallas
+    *Adapter        adaptadores de las listas
 
-app/src/main/res/layout/             los disenos de cada pantalla
+app/src/main/res/layout/    los diseños de cada pantalla
+firestore.rules             reglas de seguridad del servidor
+docs/                       SRS, trazabilidad y diagramas UML
+web/                        landing informativa del proyecto
+capturas/                   imágenes de la aplicación corriendo
 ```
 
-## Etapas del desarrollo
+## Documentación
 
-El proyecto se fue construyendo por partes. Cada etapa es un commit:
+| Documento | Contenido |
+|---|---|
+| [`docs/SRS-TukumanApp.md`](docs/SRS-TukumanApp.md) | Especificación de requisitos, IEEE 830 / ISO/IEC/IEEE 29148 |
+| [`docs/trazabilidad-y-uml.md`](docs/trazabilidad-y-uml.md) | Matriz de trazabilidad y diagramas UML |
+| [`web/DESPLIEGUE.md`](web/DESPLIEGUE.md) | Cómo publicar la landing informativa |
 
-| Etapa | Que se hizo |
-|-------|-------------|
-| 1 | Configuracion inicial del proyecto en Java y conexion con Firebase |
-| 2 | Clase Producto del modelo con sus atributos y metodos get/set |
-| 3 | Pantalla de ingreso del administrador usando Firebase Authentication |
-| 4 | Menu del panel administrador y opcion de cerrar sesion |
-| 5 | Pantalla para registrar productos y guardarlos en Firestore |
-| 6 | Lista de los productos usando ListView y ArrayAdapter |
-| 7 | Editar y eliminar un producto tocandolo en la lista |
-| 8 | Validaciones de los campos y mensaje cuando la lista esta vacia |
-| 9 | README con las etapas del desarrollo |
-| 10 | Correccion del espacio de la barra de estado |
-| 11 | Colores sacados del logo del restaurante |
-| 12 | Logo en la pantalla de ingreso |
-| 13 | Spinner para escoger la categoria |
-| 14 | Pantalla con las categorias del menu |
-| 15 | Precio mostrado con dos decimales |
-| 16 | Confirmacion antes de eliminar un producto |
-
-Para ver las etapas:
-
-```
-git log --oneline --reverse
-```
-
-## Como ejecutar el proyecto
+## Cómo ejecutar el proyecto
 
 1. Abrir el proyecto en Android Studio.
 2. Esperar que Gradle termine de sincronizar.
 3. Conectar un celular o abrir un emulador.
 4. Presionar Run.
 
-Para ingresar se necesita un usuario registrado en el Firebase Authentication
-del proyecto.
+Por línea de comandos:
 
-## Capturas
+```
+gradlew.bat :app:assembleDebug     genera el APK
+gradlew.bat :app:installDebug      lo instala en el dispositivo conectado
+gradlew.bat :app:lintDebug         análisis estático
+```
 
-En la carpeta `capturas/` estan las imagenes de la aplicacion corriendo en el
-emulador.
+El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Puesta en marcha de Firebase
+
+Sin esto la aplicación compila pero no se puede usar.
+
+1. **Publicar las reglas.** Copiar `firestore.rules` en la consola de Firebase:
+   *Firestore Database → Reglas → Publicar*.
+
+2. **Crear la cuenta del administrador.** Antes de publicar las reglas hay que
+   asegurarse de que exista su ficha, o nadie podrá entrar:
+
+   - En *Authentication*, crear el usuario con correo y contraseña.
+   - En *Firestore*, crear el documento `empleados/{uid}` con los campos:
+     ```
+     nombre:  "Nombre del administrador"
+     correo:  "correo@ejemplo.com"
+     rol:     "ADMINISTRADOR"
+     activo:  true
+     ```
+   El `uid` es el que aparece en Authentication.
+
+3. **Cargar los datos iniciales.** Desde la app, con el administrador: usar
+   *Carta* para cargar los 44 productos de una vez, y *Mesas* para registrar
+   las mesas del local.
+
+4. **Crear el resto de cuentas** desde *Personal → Nuevo*, que crea la cuenta y
+   su ficha a la vez sin cerrar la sesión del administrador.
 
 ## Notas
 
-- El archivo `app/google-services.json` es el que conecta la aplicacion con el
-  proyecto de Firebase. Sin ese archivo la aplicacion no compila.
-- El precio acepta punto o coma como separador de decimales.
-- Las categorias estan en `res/values/strings.xml` dentro del string-array
-  llamado `categorias`. La pantalla de categorias y el spinner leen de ahi,
-  entonces agregar una categoria nueva se hace en un solo lugar.
-- Para que funcione la parte de los productos, el proyecto de Firebase
-  necesita tener creada la base de datos de Cloud Firestore.
+- `app/google-services.json` conecta la aplicación con el proyecto de Firebase.
+  Sin ese archivo no compila.
+- Una cuenta de Firebase sin ficha en `empleados` **no puede entrar**. Es
+  intencional: antes entraba como administrador, lo que permitía que cualquier
+  correo registrado tomara control del local.
+- Los montos se formatean en un solo lugar, la clase `Dinero`.
+- La aplicación guarda caché local, así que sigue mostrando los últimos datos
+  si se cae la conexión.
+
+## Pendientes conocidos
+
+| Funcionalidad | Estado |
+|---|---|
+| Registrar el medio de pago (efectivo, Yape, tarjeta) | No implementado |
+| Aviso al mozo cuando un pedido está listo | No implementado |
+| Descuento automático de insumos al vender | No implementado |
+| División de cuentas | No implementado |
+| Textos en `strings.xml` (hoy están en el código y los layouts) | Pendiente |
+
+## Equipo
+
+- Andrés Penagos
+- Alexander Inche
+
+Programación Móvil — Tukuman Resto-Bar

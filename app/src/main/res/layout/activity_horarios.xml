@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horarios del personal: se arma el turno arriba y abajo se ven los
+     turnos ya asignados. Se toca uno para quitarlo -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/fondo_encabezado"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="50dp"
+        android:paddingBottom="26dp">
+
+        <TextView
+            style="@style/TituloClaro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Horarios" />
+
+        <TextView
+            android:id="@+id/textoResumen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Turnos del personal"
+            android:textSize="13sp"
+            android:textColor="#B3FFFFFF"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/tarjeta"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:layout_marginTop="-16dp"
+        android:padding="18dp">
+
+        <TextView
+            style="@style/RotuloSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="NUEVO TURNO" />
+
+        <Spinner
+            android:id="@+id/empleadoSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Spinner
+            android:id="@+id/diaSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp">
+
+            <EditText
+                android:id="@+id/campoInicio"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:hint="Desde"
+                android:gravity="center" />
+
+            <EditText
+                android:id="@+id/campoFin"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:hint="Hasta"
+                android:gravity="center"
+                android:layout_marginLeft="10dp" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/botonAgregar"
+            style="@style/Boton.Primario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Agregar turno"
+            android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textoVacio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No hay turnos registrados"
+        style="@style/Subtitulo"
+        android:gravity="center"
+        android:paddingTop="30dp"
+        android:paddingBottom="30dp" />
+
+    <ListView
+        android:id="@+id/listaTurnos"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:clipToPadding="false"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="16dp" />
+
+    <Button
+        android:id="@+id/botonVolver"
+        style="@style/Boton.Secundario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Volver"
+        android:layout_marginLeft="18dp"
+        android:layout_marginRight="18dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="18dp" />
+
+</LinearLayout>

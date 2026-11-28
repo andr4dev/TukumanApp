@@ -8,7 +8,11 @@ public class Producto {
     private double precio;
     private String descripcion;
 
+    // Si esta en false el producto sigue en el menu pero esta agotado
+    private boolean disponible;
+
     public Producto() {
+        this.disponible = true;
     }
 
     public Producto(String id, String nombre, String categoria, double precio, String descripcion) {
@@ -17,6 +21,7 @@ public class Producto {
         this.categoria = categoria;
         this.precio = precio;
         this.descripcion = descripcion;
+        this.disponible = true;
     }
 
     public String getId() {
@@ -59,9 +64,21 @@ public class Producto {
         this.descripcion = descripcion;
     }
 
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
+    }
+
     // Esto es lo que se muestra en la lista de productos
     @Override
     public String toString() {
-        return nombre + "\n" + categoria + " - $" + String.format("%.2f", precio) + "\n" + descripcion;
+
+        String estado = disponible ? "" : "  (AGOTADO)";
+
+        return nombre + estado + "\n" + categoria + " - " + Dinero.soles(precio)
+                + "\n" + descripcion;
     }
 }

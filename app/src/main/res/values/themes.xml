@@ -1,5 +1,126 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.TukumanApp" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.TukumanApp" parent="android:Theme.Material.Light.NoActionBar">
+
+        <item name="android:windowBackground">@color/fondo</item>
+
+        <!-- La barra de estado va oscura con iconos claros, para que la
+             cabecera de cada pantalla se vea continua -->
+        <item name="android:statusBarColor">@color/barra</item>
+        <item name="android:navigationBarColor">@color/fondo</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Se aplican a todos los campos y botones sin tocar cada diseño -->
+        <item name="android:editTextStyle">@style/CampoTexto</item>
+        <item name="android:buttonStyle">@style/Boton</item>
+        <item name="android:spinnerStyle">@style/Selector</item>
+    </style>
+
+    <!-- Controles -->
+
+    <style name="CampoTexto" parent="android:Widget.Material.Light.EditText">
+        <item name="android:background">@drawable/campo_texto</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">15dp</item>
+        <item name="android:paddingBottom">15dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/texto_fuerte</item>
+        <item name="android:textColorHint">@color/gris</item>
+    </style>
+
+    <style name="Selector" parent="android:Widget.Material.Light.Spinner">
+        <item name="android:background">@drawable/campo_texto</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+
+    <style name="Boton" parent="android:Widget.Material.Light.Button">
+        <item name="android:minHeight">54dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <!-- Accion principal de cada pantalla -->
+    <style name="Boton.Primario">
+        <item name="android:background">@drawable/boton_naranja</item>
+        <item name="android:textColor">@color/blanco</item>
+    </style>
+
+    <style name="Boton.Destacado">
+        <item name="android:background">@drawable/boton_magenta</item>
+        <item name="android:textColor">@color/blanco</item>
+    </style>
+
+    <!-- Acciones de salida: contorno, para que no compitan con la principal -->
+    <style name="Boton.Secundario">
+        <item name="android:background">@drawable/boton_contorno</item>
+        <item name="android:textColor">@color/texto_medio</item>
+        <item name="android:drawableLeft">@drawable/ic_volver</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:paddingLeft">18dp</item>
+        <item name="android:paddingRight">18dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Fila del menu principal: se ve como tarjeta, sigue siendo Button -->
+    <style name="FilaMenu" parent="android:Widget.Material.Light.Button">
+        <item name="android:minHeight">60dp</item>
+        <item name="android:background">@drawable/fila_menu</item>
+        <item name="android:textColor">@color/texto_fuerte</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:gravity">left|center_vertical</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <!-- Texto -->
+
+    <style name="Titulo">
+        <item name="android:textSize">25sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/texto_fuerte</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TituloClaro" parent="Titulo">
+        <item name="android:textColor">@color/blanco</item>
+    </style>
+
+    <style name="Subtitulo">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/gris</item>
+    </style>
+
+    <!-- Rotulos de seccion: pequenos, en mayuscula y espaciados -->
+    <style name="RotuloSeccion">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/gris</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+
+    <style name="Chip">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+    </style>
+
 </resources>
