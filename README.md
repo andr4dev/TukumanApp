@@ -67,18 +67,26 @@ app/src/main/java/com/alexander/tukumanapp/
 
 app/src/main/res/layout/    los diseños de cada pantalla
 firestore.rules             reglas de seguridad del servidor
-docs/                       SRS, trazabilidad y diagramas UML
+docs/                       SRS, trazabilidad y diagramas UML (Word y Markdown)
+docs/diagramas/             los diagramas exportados como PNG
 web/                        landing informativa del proyecto
 capturas/                   imágenes de la aplicación corriendo
 ```
 
 ## Documentación
 
-| Documento | Contenido |
-|---|---|
-| [`docs/SRS-TukumanApp.md`](docs/SRS-TukumanApp.md) | Especificación de requisitos, IEEE 830 / ISO/IEC/IEEE 29148 |
-| [`docs/trazabilidad-y-uml.md`](docs/trazabilidad-y-uml.md) | Matriz de trazabilidad y diagramas UML |
-| [`web/DESPLIEGUE.md`](web/DESPLIEGUE.md) | Cómo publicar la landing informativa |
+Los dos documentos del curso están en Word, con el formato de la facultad, y
+también en Markdown para leerlos en GitHub.
+
+| Documento | Contenido | Entrega |
+|---|---|---|
+| Especificación de requisitos (IEEE 830 / ISO/IEC/IEEE 29148) | 56 RF, 18 RNF, modelo de datos, matriz de permisos y plan de verificación | [`docs/SRS-TukumanApp.docx`](docs/SRS-TukumanApp.docx) · [`.md`](docs/SRS-TukumanApp.md) |
+| Trazabilidad y diagramas UML | 7 problemas, matriz RF → caso de uso → código → prueba, y 7 diagramas | [`docs/Trazabilidad-y-UML-TukumanApp.docx`](docs/Trazabilidad-y-UML-TukumanApp.docx) · [`.md`](docs/trazabilidad-y-uml.md) |
+| Despliegue de la landing | Cómo publicar la página informativa | [`web/DESPLIEGUE.md`](web/DESPLIEGUE.md) |
+
+Los diagramas se escriben en Mermaid dentro de los `.md` y se exportan a
+`docs/diagramas/` como PNG, que es lo que se incrusta en los Word y lo que se
+puede pegar en las diapositivas.
 
 ## Cómo ejecutar el proyecto
 

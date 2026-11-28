@@ -9,12 +9,12 @@ Basado en **IEEE 830 / ISO/IEC/IEEE 29148**
 | Nombre del sistema | TukumanApp — Sistema de Gestión de Salón, Cocina y Almacén |
 | Proyecto / Curso | Programación Móvil |
 | Empresa seleccionada | Tukuman Resto-Bar |
-| Representante de la empresa | `_____________________` *(nombre y cargo)* |
+| Representante de la empresa | Elmer Varaes — Gerente |
 | Rubro | Restaurantes y bares (servicio de alimentos y bebidas) |
 | Versión del documento | v1.0 |
-| Fecha | `___ / ___ / 2026` |
-| Equipo | Andrés Penagos · Alexander Inche |
-| Docente | `_____________________` |
+| Fecha | 28 / 11 / 2026 |
+| Equipo | Penagos Correa, Andrés Felipe · Inche Delgado, Alexander Moises |
+| Docente | Mag. Ing. José Antonio Castro Flores |
 
 ---
 
@@ -83,18 +83,15 @@ El sistema es autónomo: no reemplaza ni se integra con ningún software previo.
 Antes del proyecto, el local trabajaba con comandas en papel y cuentas sumadas
 a mano.
 
-```
-┌──────────────┐   ┌──────────────┐   ┌──────────────┐
-│  Móvil mozo  │   │ Tablet cocina│   │  Móvil caja  │
-└───────┬──────┘   └───────┬──────┘   └───────┬──────┘
-        │                  │                  │
-        └──────────────────┼──────────────────┘
-                           │
-                 ┌─────────▼─────────┐
-                 │  Firebase          │
-                 │  Auth + Firestore  │
-                 │  + Reglas          │
-                 └────────────────────┘
+```mermaid
+graph TB
+    MZ["Móvil del mozo"]
+    CO["Tablet de cocina"]
+    CA["Móvil de caja"]
+    FB["Firebase<br/>Authentication · Cloud Firestore<br/>Reglas de seguridad"]
+    MZ --> FB
+    CO --> FB
+    CA --> FB
 ```
 
 ### 2.2 Funciones del producto
@@ -336,14 +333,17 @@ Nueve colecciones en Cloud Firestore:
 
 ### Estados de una comanda
 
-```
-ENVIADA  ──▶  EN COCINA  ──▶  LISTA  ──▶  COBRADA
+```mermaid
+graph LR
+    A([ENVIADA]) --> B([EN COCINA]) --> C([LISTA]) --> D([COBRADA])
 ```
 
 ### Estados de una mesa
 
-```
-LIBRE  ◀──▶  OCUPADA
+```mermaid
+graph LR
+    L([LIBRE]) -- se le envía una comanda --> O([OCUPADA])
+    O -- se cobra la cuenta --> L
 ```
 
 ---
@@ -402,4 +402,4 @@ LIBRE  ◀──▶  OCUPADA
 
 | Versión | Fecha | Cambios | Autor |
 |---|---|---|---|
-| v1.0 | `___/___/2026` | Versión inicial | Andrés Penagos · Alexander Inche |
+| v1.0 | 28/11/2026 | Versión inicial | Penagos Correa, Andrés Felipe · Inche Delgado, Alexander Moises |

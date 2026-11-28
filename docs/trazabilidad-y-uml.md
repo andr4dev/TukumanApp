@@ -4,17 +4,17 @@
 
 | Campo | Valor |
 |---|---|
-| Curso y sección | `_____________________` |
-| Docente | `_____________________` |
-| Equipo | Andrés Penagos · Alexander Inche |
+| Curso y sección | Programación Móvil |
+| Docente | Mag. Ing. José Antonio Castro Flores |
+| Equipo | Penagos Correa, Andrés Felipe · Inche Delgado, Alexander Moises |
 | Empresa | Tukuman Resto-Bar |
-| Representante | `_____________________` *(nombre y cargo)* |
+| Representante | Elmer Varaes — Gerente |
 | Proceso planteado | Gestión de comandas, cobro y almacén |
-| Fecha | `___ / ___ / 2026` |
+| Fecha | 28 / 11 / 2026 |
 
-> Los diagramas están en formato **Mermaid**. Se ven renderizados en GitHub y en
-> VS Code. Para exportarlos como imagen, pegar el bloque en
-> [mermaid.live](https://mermaid.live) y descargar el PNG.
+> Los siete diagramas se elaboraron con **Mermaid**. En la versión Word se
+> incluyen ya renderizados como imagen; en esta versión Markdown se muestra el
+> código fuente de cada uno, que GitHub y VS Code dibujan automáticamente.
 
 ---
 
@@ -135,7 +135,7 @@ lo implementa y la prueba que lo verifica.
 ### 3.1 Casos de uso
 
 ```mermaid
-graph TB
+graph LR
     subgraph actores[" "]
         MZ([Mesera])
         CO([Cocina])
@@ -270,13 +270,13 @@ classDiagram
     }
 
     class Dinero {
-        <<utilidad estatica>>
+        <<utilidad>>
         +soles(double) String
         +numero(double) String
     }
 
     class Sesion {
-        <<estado estatico>>
+        <<estatico>>
         -Empleado empleado
         +recuperar(Oyente) void
         +buscarFicha(usuario, Oyente) void
