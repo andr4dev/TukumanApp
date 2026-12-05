@@ -1,8 +1,43 @@
-# Cómo publicar la landing en un dominio gratuito
+# Cómo publicar la web en un dominio gratuito
 
-La carpeta `web/` es un sitio estático: HTML, CSS e imágenes, sin servidor ni
-base de datos. Eso significa que se puede publicar gratis y para siempre en
-varios sitios, y que no hay nada que se pueda "caer".
+La carpeta `web/` tiene dos cosas:
+
+| Carpeta | Qué es | Quién la usa |
+|---|---|---|
+| `web/` | La landing informativa del proyecto | Clientes, docente, cualquiera |
+| `web/app/` | El **sistema de gestión en versión web**: las mismas pantallas de la app Android, con menú lateral y un dashboard de inicio | El personal del local, con su correo y contraseña |
+
+Las dos son estáticas: HTML, CSS y JavaScript, sin servidor propio. El sistema
+web habla directo con el **mismo proyecto de Firebase** que la app Android
+(`pmovil-aab36`), así que una comanda enviada desde el celular aparece en la
+web al instante y al revés. Los permisos los siguen poniendo las reglas de
+`firestore.rules`, en el servidor.
+
+Por eso se puede publicar gratis y para siempre, y no hay nada que se pueda
+"caer".
+
+## Dónde está publicada
+
+Publicada en **GitHub Pages**, desde la rama `gh-pages`:
+
+| | URL |
+|---|---|
+| Landing | https://andr4dev.github.io/TukumanApp/ |
+| Sistema | https://andr4dev.github.io/TukumanApp/app/ |
+
+Para volver a publicar después de cambiar algo en `web/`:
+
+```bash
+bash web/publicar.sh
+```
+
+El script copia `web/` a la rama `gh-pages` y la sube; no toca la rama en la
+que se está trabajando. GitHub tarda uno o dos minutos en mostrar el cambio.
+
+> **Firebase no necesita configuración extra.** El ingreso con correo y
+> contraseña funciona desde cualquier dominio. Solo habría que agregar el
+> dominio en *Authentication → Settings → Authorized domains* si algún día se
+> usa ingreso con Google u otro proveedor.
 
 ---
 
@@ -26,9 +61,10 @@ Tres cosas que hay que dejar cerradas, **en este orden**:
 
 ---
 
-## Opción recomendada: Netlify Drop
+## Alternativa rápida: Netlify Drop
 
-**La más rápida: menos de dos minutos, sin cuenta, sin instalar nada.**
+**Menos de dos minutos, sin cuenta, sin instalar nada.** Sirve si algún día se
+quiere un nombre de sitio distinto al de GitHub.
 
 1. Entrar en [app.netlify.com/drop](https://app.netlify.com/drop)
 2. Arrastrar la carpeta `web/` completa a la página
@@ -46,30 +82,20 @@ Para cambiarle el nombre a algo presentable hay que crear una cuenta gratuita
 
 ---
 
-## Opción para el repositorio: GitHub Pages
+## Opción en uso: GitHub Pages
 
-**La mejor si quieren que el sitio se actualice solo al hacer push.** Además
-queda enlazado al repositorio, que para un proyecto académico suma.
+Es la que está activa. Queda enlazada al repositorio, que para un proyecto
+académico suma.
 
-```bash
-# Desde la raíz del repositorio
-git add web/ docs/
-git commit -m "Agrego la landing informativa y la documentacion del proyecto"
-git push origin master
-```
-
-Después, en GitHub:
-
-1. *Settings → Pages*
-2. En **Source**, elegir `Deploy from a branch`
-3. Branch: `master`, carpeta: `/web`
-4. Guardar y esperar un par de minutos
-
-Queda publicado en `https://TU-USUARIO.github.io/TukumanApp/`
+GitHub Pages solo publica la raíz del repositorio o la carpeta `/docs`, no
+`/web`. Por eso el sitio vive en una rama aparte, `gh-pages`, que solo
+contiene lo que hay en `web/`. La configuración ya está hecha
+(*Settings → Pages → Deploy from a branch → `gh-pages` / root*); para
+actualizar basta con `bash web/publicar.sh`.
 
 | | |
 |---|---|
-| **Ventajas** | Se actualiza con cada push, gratis, HTTPS, ligado al repositorio |
+| **Ventajas** | Gratis, HTTPS, ligado al repositorio, se publica con un comando |
 | **Desventajas** | El repositorio debe ser público; tarda unos minutos en reflejar cambios |
 | **Ojo** | La URL lleva `/TukumanApp/` al final. Hay que usarla completa al generar el QR |
 
@@ -115,19 +141,24 @@ seguir con el sistema, que compre el dominio él, a su nombre.
 
 ---
 
-## Qué hacer hoy
+## Estado
 
-1. **Netlify Drop** con la carpeta `web/` → URL funcionando en dos minutos.
-2. Crear cuenta y renombrar el sitio a algo presentable.
-3. Regenerar el QR con esa URL.
-4. Imprimir `qr-pedidos-impresion.png` para la demostración.
-5. Si da tiempo, además publicar en GitHub Pages para que quede en el repositorio.
+- [x] Sitio publicado en GitHub Pages, landing y sistema.
+- [x] QR regenerado con la URL definitiva,
+      `https://andr4dev.github.io/TukumanApp/#pedidos`, y publicado.
+- [ ] Imprimir `qr-pedidos-impresion.png` para la demostración.
+
+Si algún día el sitio se muda a otro dominio, cambiar `URL_POR_DEFECTO` en
+`generar-qr.py`, correr `python generar-qr.py` dentro de `web/`, publicar de
+nuevo y volver a imprimir los códigos de las mesas.
 
 ---
 
 ## Comprobar antes de presentar
 
 - [ ] El sitio abre en el móvil, no solo en el ordenador
+- [ ] El botón «Ingresar al sistema» lleva a `/app/` y se puede entrar con una cuenta del personal
+- [ ] Una comanda enviada desde la app Android aparece en la cocina de la web
 - [ ] El QR escaneado con la cámara lleva a la sección de pedidos
 - [ ] El video se reproduce dentro de la página
 - [ ] El botón de WhatsApp abre un chat con el número correcto
