@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Tukuman Resto-Bar · El pedido llega a cocina antes que el mozo</title>
+
+<meta name="description" content="Sistema de gestión para resto-bares. La comanda que se toma en la mesa aparece en cocina en segundos y se cobra sin volver a escribirla. Mesas, almacén y caja en una sola aplicación.">
+<meta name="theme-color" content="#0B0B0F">
+
+<meta property="og:title" content="Tukuman Resto-Bar · Sistema de gestión">
+<meta property="og:description" content="El pedido llega a cocina antes que el mozo. Comandas, mesas, almacén y caja en una sola aplicación Android.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo-tukuman.png">
+
+<link rel="icon" href="logo-tukuman.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ==========================================================================
+     JUEGO DE ICONOS
+     Dibujados para este proyecto, todos con el mismo grosor de trazo, en
+     lugar de emojis del sistema (que cambian de aspecto en cada telefono).
+     Cada uno se coloca con un <use> que apunta al id del icono (i-caja, i-cocina...)
+     ========================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+    <g id="i-comanda" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2h12a1 1 0 0 1 1 1v18l-2.5-1.8L14 21l-2-1.8L10 21l-2.5-1.8L5 21V3a1 1 0 0 1 1-1Z"/>
+        <path d="M9 7h6M9 11h6M9 15h3"/>
+    </g>
+    <g id="i-cocina" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 13h12v5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-5Z"/>
+        <path d="M4 13a8 8 0 0 1 16 0"/>
+        <path d="M12 5V3M8 6 7 4.5M16 6l1-1.5"/>
+    </g>
+    <g id="i-caja" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="6" width="20" height="12" rx="2"/>
+        <circle cx="12" cy="12" r="2.5"/>
+        <path d="M6 10v4M18 10v4"/>
+    </g>
+    <g id="i-mesa" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10h18"/>
+        <path d="M5 10 4 20M19 10l1 10M12 10v6"/>
+        <path d="M7 10a5 5 0 0 1 10 0"/>
+    </g>
+    <g id="i-almacen" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 2 9 4.5v11L12 22l-9-4.5v-11L12 2Z"/>
+        <path d="M3 6.5 12 11l9-4.5M12 11v11"/>
+    </g>
+    <g id="i-personal" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="8" r="3.2"/>
+        <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+        <path d="M16.5 5.5a3.2 3.2 0 0 1 0 6M18 14.5a6 6 0 0 1 3.5 5.5"/>
+    </g>
+    <g id="i-carta" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5V4.5Z"/>
+        <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v4H6.5A2.5 2.5 0 0 1 4 20.5Z"/>
+        <path d="M9 7h6M9 11h4"/>
+    </g>
+    <g id="i-reportes" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 20h18"/>
+        <path d="M6 20v-6M11 20V7M16 20v-9M21 20V4"/>
+    </g>
+    <g id="i-escudo" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5 20 6v6c0 5-3.4 8.6-8 9.5-4.6-.9-8-4.5-8-9.5V6l8-3.5Z"/>
+        <path d="m9 12 2 2 4-4"/>
+    </g>
+    <g id="i-rayo" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>
+    </g>
+    <g id="i-reloj" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3.5 2"/>
+    </g>
+    <g id="i-play" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M10 8.5 16 12l-6 3.5v-7Z"/>
+    </g>
+    <g id="i-qr" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/>
+    </g>
+    <g id="i-check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8.5 12 2.5 2.5 4.5-5"/>
+    </g>
+    <g id="i-aspa" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m9 9 6 6M15 9l-6 6"/>
+    </g>
+    <g id="i-aviso" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.5 22 20H2L12 3.5Z"/>
+        <path d="M12 10v4M12 17h.01"/>
+    </g>
+    <g id="i-flecha" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+    </g>
+    <g id="i-hamburguesa" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9a9 5 0 0 1 18 0H3Z"/>
+        <path d="M3 13h18M4 16.5h16a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5Z"/>
+    </g>
+    <g id="i-copa" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16l-8 8-8-8Z"/>
+        <path d="M12 12v8M8 20h8"/>
+    </g>
+    <g id="i-alitas" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 4c0 7-4 12-10 13l-1 3-3-3C7 11 12 5 20 4Z"/>
+        <path d="M15 9c-3 1-5 3-6 6"/>
+    </g>
+    <g id="i-telefono" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+        <path d="M10.5 18.5h3"/>
+    </g>
+</defs>
+</svg>
+
+
+<!-- ==================== BARRA ==================== -->
+<nav class="barra-nav">
+    <div class="contenedor">
+        <a class="marca-nav" href="#">
+            <img src="logo-tukuman.png" alt="">
+            Tukuman Resto-Bar
+        </a>
+        <div class="enlaces-nav">
+            <a href="#solucion">Qué resuelve</a>
+            <a href="#modulos">La app</a>
+            <a href="#video">Video</a>
+            <a href="#proyecto">Proyecto</a>
+            <a href="#carta" class="destacado">Ver la carta</a>
+            <a href="app/" class="acceso" aria-label="Ingresar al sistema">
+                <svg class="ico" viewBox="0 0 24 24"><use href="#i-personal"/></svg>
+                <span>Ingresar al sistema</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ==================== PORTADA ==================== -->
+<header class="portada">
+    <div class="contenedor portada-grid">
+        <div>
+            <span class="insignia">
+                <span class="punto-vivo"></span>
+                Funcionando en el local
+            </span>
+
+            <h1>El pedido llega a cocina <span class="degradado">antes que el mozo</span></h1>
+
+            <p class="entradilla">
+                El mozo arma la comanda en el móvil y la cocina la ve al instante.
+                La cuenta se cierra sola y la mesa queda libre. Sin libretas, sin
+                sumar a mano, sin ir a preguntar si el plato ya salió.
+            </p>
+
+            <div class="acciones">
+                <a class="boton boton-primario" href="#video">
+                    <svg class="ico" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+                    Ver cómo funciona
+                </a>
+                <a class="boton boton-secundario" href="#modulos">
+                    Qué incluye
+                    <svg class="ico" viewBox="0 0 24 24"><use href="#i-flecha"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="vitrina">
+            <div class="marco-movil">
+                <div class="movil-logo"><img src="logo-tukuman.png" alt="Logo del Tukuman Resto-Bar"></div>
+
+                <div class="movil-ticket">
+                    <div class="mesa">Mesa 4</div>
+                    <div class="detalle">2 × Royal Burger<br>1 × Pisco sour</div>
+                    <span class="movil-estado">EN COCINA</span>
+                </div>
+
+                <div class="movil-ticket lista">
+                    <div class="mesa">Mesa 7</div>
+                    <div class="detalle">1 × Salchi Bravo<br>2 × Mojito clásico</div>
+                    <span class="movil-estado">LISTA</span>
+                </div>
+
+                <div class="movil-ticket">
+                    <div class="mesa">Mesa 2</div>
+                    <div class="detalle">6 × Alitas BBQ</div>
+                    <span class="movil-estado">ENVIADA</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<!-- ==================== CIFRAS ==================== -->
+<section style="padding-top:0">
+    <div class="contenedor">
+        <div class="cifras">
+            <div class="ficha">
+                <div class="barrita"></div>
+                <div class="numero">&lt;3s</div>
+                <div class="etiqueta">Del móvil del mozo a la pantalla de cocina</div>
+            </div>
+            <div class="ficha">
+                <div class="barrita"></div>
+                <div class="numero">4</div>
+                <div class="etiqueta">Roles, cada uno con sus propias pantallas</div>
+            </div>
+            <div class="ficha">
+                <div class="barrita"></div>
+                <div class="numero">18</div>
+                <div class="etiqueta">Pantallas cubriendo todo el servicio</div>
+            </div>
+            <div class="ficha">
+                <div class="barrita"></div>
+                <div class="numero">0</div>
+                <div class="etiqueta">Papeles en el recorrido del pedido</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== ANTES / AHORA ==================== -->
+<section id="solucion">
+    <div class="contenedor">
+        <div class="rotulo">Qué cambia</div>
+        <h2>Lo que costaba cada noche</h2>
+        <p class="entradilla">
+            El sistema no se diseñó sobre una idea: se diseñó sobre los problemas
+            concretos que el local tenía cada servicio.
+        </p>
+
+        <div class="comparativa" style="margin-top:34px">
+            <div class="panel antes">
+                <h3><svg class="ico" viewBox="0 0 24 24"><use href="#i-aspa"/></svg> Antes</h3>
+                <ul class="lista-marcada">
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-aspa"/></svg><span>La comanda viajaba en papel. Si se traspapelaba, nadie sabía cuál era.</span></li>
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-aspa"/></svg><span>Cocina no sabía qué pedido entró primero, y los platos salían fuera de orden.</span></li>
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-aspa"/></svg><span>La cuenta se sumaba a mano, con el error que eso trae.</span></li>
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-aspa"/></svg><span>El mozo dejaba el salón para ir a preguntar si el plato estaba listo.</span></li>
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-aspa"/></svg><span>No se sabía cuánto se había vendido hasta cerrar y contar la caja.</span></li>
+                </ul>
+            </div>
+
+            <div class="panel ahora">
+                <h3><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg> Ahora</h3>
+                <ul class="lista-marcada">
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg><span>El pedido entra en cocina en segundos, sin que nadie lo lleve.</span></li>
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg><span>Los tickets se ordenan solos: primero el que lleva más tiempo esperando.</span></li>
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg><span>El total se calcula mientras se arma la comanda.</span></li>
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg><span>La mesa se marca ocupada al enviar y se libera al cobrar, sin tocar nada.</span></li>
+                    <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg><span>La venta del día está siempre a la vista en la pantalla de caja.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== FLUJO ==================== -->
+<section class="franja">
+    <div class="contenedor">
+        <div class="rotulo">El recorrido</div>
+        <h2>Cuatro pasos, uno por persona</h2>
+        <p class="entradilla">
+            Cada paso queda registrado con su hora y con quién lo hizo. Siempre se
+            puede reconstruir qué pasó con un pedido.
+        </p>
+
+        <div class="flujo" style="margin-top:34px">
+            <div class="paso">
+                <div class="orden">1</div>
+                <h3>El mozo toma el pedido</h3>
+                <p>Elige mesa y productos. El total se calcula mientras lo arma.</p>
+                <span class="estado-chip">ENVIADA</span>
+            </div>
+            <div class="paso">
+                <div class="orden">2</div>
+                <h3>Cocina lo recibe</h3>
+                <p>Aparece solo en la pantalla, sin que nadie pulse nada.</p>
+                <span class="estado-chip">EN COCINA</span>
+            </div>
+            <div class="paso">
+                <div class="orden">3</div>
+                <h3>El plato sale</h3>
+                <p>Cocina lo marca listo y deja de ocupar sitio en la pantalla.</p>
+                <span class="estado-chip">LISTA</span>
+            </div>
+            <div class="paso">
+                <div class="orden">4</div>
+                <h3>La caja cobra</h3>
+                <p>Se cierra la cuenta, la mesa queda libre y entra en el total del día.</p>
+                <span class="estado-chip">COBRADA</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== MODULOS ==================== -->
+<section id="modulos">
+    <div class="contenedor">
+        <div class="rotulo">La aplicación</div>
+        <h2>Todo el local en una sola app</h2>
+        <p class="entradilla">
+            Nueve módulos que cubren el servicio completo. Cada empleado entra con
+            su cuenta y ve solo lo que le toca hacer.
+        </p>
+
+        <div class="rejilla-3" style="margin-top:34px">
+            <div class="tarjeta">
+                <div class="caja-icono"><svg class="ico" viewBox="0 0 24 24"><use href="#i-comanda"/></svg></div>
+                <h3>Comandas</h3>
+                <p>Pedido por mesa con el total calculado y envío a cocina en un solo toque.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono magenta"><svg class="ico" viewBox="0 0 24 24"><use href="#i-cocina"/></svg></div>
+                <h3>Tiquetera de cocina</h3>
+                <p>Los tickets llegan solos y se actualizan en vivo. Sin pulsar nada, sin papeles.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono verde"><svg class="ico" viewBox="0 0 24 24"><use href="#i-caja"/></svg></div>
+                <h3>Caja</h3>
+                <p>Cuentas por cobrar, cobro en un toque y la venta del día siempre a la vista.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono"><svg class="ico" viewBox="0 0 24 24"><use href="#i-mesa"/></svg></div>
+                <h3>Mesas</h3>
+                <p>Estado de cada mesa, libre u ocupada, actualizado al enviar y al cobrar.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono magenta"><svg class="ico" viewBox="0 0 24 24"><use href="#i-almacen"/></svg></div>
+                <h3>Almacén</h3>
+                <p>Stock por artículo con avisos de agotado y por acabarse, más el historial completo.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono verde"><svg class="ico" viewBox="0 0 24 24"><use href="#i-personal"/></svg></div>
+                <h3>Personal y horarios</h3>
+                <p>Alta de empleados con su rol, control de turnos y cuentas que se desactivan.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono"><svg class="ico" viewBox="0 0 24 24"><use href="#i-carta"/></svg></div>
+                <h3>Carta</h3>
+                <p>Productos, categorías y precios. Un plato se marca agotado y deja de ofrecerse.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono magenta"><svg class="ico" viewBox="0 0 24 24"><use href="#i-reportes"/></svg></div>
+                <h3>Reportes</h3>
+                <p>Resumen de carta, personal, mesas, comandas y faltantes de almacén.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono verde"><svg class="ico" viewBox="0 0 24 24"><use href="#i-escudo"/></svg></div>
+                <h3>Roles y permisos</h3>
+                <p>Administrador, encargado, mesera y cocina. Validado en el servidor, no solo en la app.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== QR ==================== -->
+<section id="pedidos" class="franja">
+    <div class="contenedor">
+        <div class="bloque-qr">
+            <div>
+                <div class="marco-qr">
+                    <img src="qr-pedidos.svg" alt="Código QR para ver la carta y pedir">
+                </div>
+                <div class="pie-qr">
+                    <svg class="ico" viewBox="0 0 24 24"><use href="#i-qr"/></svg>
+                    Escanee para pedir
+                </div>
+            </div>
+            <div>
+                <div class="rotulo">Pedidos desde la mesa</div>
+                <h2>La carta, en el móvil del cliente</h2>
+                <p class="entradilla">
+                    El código va pegado en cada mesa. El cliente lo escanea con la
+                    cámara, ve la carta con los precios actualizados y pide por
+                    WhatsApp sin esperar a que pase el mozo.
+                </p>
+                <p class="entradilla">
+                    No tiene que instalar nada: el código abre esta misma página.
+                </p>
+                <div class="acciones">
+                    <a class="boton boton-primario" href="#carta">
+                        <svg class="ico" viewBox="0 0 24 24"><use href="#i-carta"/></svg>
+                        Ver la carta
+                    </a>
+                    <!-- CAMBIAR el número por el del local, formato internacional sin + ni espacios -->
+                    <a class="boton boton-secundario"
+                       href="https://wa.me/51999999999?text=Hola,%20quisiera%20hacer%20un%20pedido%20desde%20la%20mesa%20"
+                       target="_blank" rel="noopener">
+                        <svg class="ico" viewBox="0 0 24 24"><use href="#i-telefono"/></svg>
+                        Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="por-completar">
+            <svg class="ico" viewBox="0 0 24 24"><use href="#i-aviso"/></svg>
+            <div>
+                <strong>Por completar:</strong> el QR apunta a una URL de ejemplo.
+                Con el dominio definitivo, ejecutar
+                <code>python generar-qr.py https://su-dominio/#pedidos</code> y
+                cambiar el número de WhatsApp. Después ya se pueden imprimir los
+                códigos desde <code>qr-pedidos-impresion.png</code>.
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== VIDEO ==================== -->
+<section id="video">
+    <div class="contenedor">
+        <h2>Video con el gerente</h2>
+
+        <div style="margin-top:30px">
+            <div class="marco-video">
+
+                <video controls preload="metadata"
+                       poster="video-poster.jpg"
+                       playsinline>
+                    <source src="video-tukuman.mp4" type="video/mp4">
+                    Su navegador no puede reproducir el video.
+                    <a href="video-tukuman.mp4">Descárguelo aquí</a>.
+                </video>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==================== CARTA ==================== -->
+<section id="carta" class="franja">
+    <div class="contenedor">
+        <div class="rotulo">La carta</div>
+        <h2>Qué se sirve en el Tukuman</h2>
+        <p class="entradilla">
+            Los mismos 44 productos que están cargados en el sistema. Precios en soles.
+        </p>
+
+        <div class="rejilla-2" style="margin-top:36px; align-items:start">
+
+            <div>
+                <div class="bloque-categoria">
+                    <div class="titulo-categoria"><svg class="ico" viewBox="0 0 24 24"><use href="#i-hamburguesa"/></svg> Hamburguesas</div>
+                    <div class="plato"><span class="nombre">A lo pobre<span class="descripcion">Carne casera, plátano, huevo, ensalada fresca. Papas fritas.</span></span><span class="precio">S/ 14.00</span></div>
+                    <div class="plato"><span class="nombre">Royal Burger<span class="descripcion">Carne casera, jamón, queso, huevo, ensalada fresca. Papas fritas.</span></span><span class="precio">S/ 15.00</span></div>
+                    <div class="plato"><span class="nombre">Burger Suizo<span class="descripcion">Carne casera, hot dog suizo, queso, tomate, cebolla, lechuga morada.</span></span><span class="precio">S/ 18.00</span></div>
+                </div>
+
+                <div class="bloque-categoria">
+                    <div class="titulo-categoria"><svg class="ico" viewBox="0 0 24 24"><use href="#i-hamburguesa"/></svg> Salchi · Chicken</div>
+                    <div class="plato"><span class="nombre">Salchipapa clásica<span class="descripcion">Papas fritas, hot dog, ensalada fresca.</span></span><span class="precio">S/ 13.00</span></div>
+                    <div class="plato"><span class="nombre">Salchi Royal<span class="descripcion">Papas fritas, hot dog, huevo frito, ensalada fresca.</span></span><span class="precio">S/ 14.00</span></div>
+                    <div class="plato"><span class="nombre">Salchi Bravo<span class="descripcion">Papas, chorizo parrillero, hot dog, huevo frito, ensalada.</span></span><span class="precio">S/ 18.00</span></div>
+                    <div class="plato"><span class="nombre">Pechuga a la plancha<span class="descripcion">Con papas fritas y ensalada fresca.</span></span><span class="precio">S/ 18.00</span></div>
+                </div>
+
+                <div class="bloque-categoria">
+                    <div class="titulo-categoria"><svg class="ico" viewBox="0 0 24 24"><use href="#i-alitas"/></svg> Alitas</div>
+                    <div class="plato"><span class="nombre">Honey Mustard · 6 unidades</span><span class="precio">S/ 18.00</span></div>
+                    <div class="plato"><span class="nombre">Honey Mustard · 9 unidades</span><span class="precio">S/ 24.00</span></div>
+                    <div class="plato"><span class="nombre">Festival de alitas · 6<span class="descripcion">Con papas. BBQ o picante.</span></span><span class="precio">S/ 20.00</span></div>
+                    <div class="plato"><span class="nombre">Festival de alitas · 9<span class="descripcion">BBQ, picante, búfalo, acevichada u honey mustard.</span></span><span class="precio">S/ 26.00</span></div>
+                    <div class="plato"><span class="nombre">Festival de alitas · 12<span class="descripcion">BBQ, picante, búfalo, acevichada u honey mustard.</span></span><span class="precio">S/ 34.00</span></div>
+                </div>
+
+                <div class="bloque-categoria">
+                    <div class="titulo-categoria"><svg class="ico" viewBox="0 0 24 24"><use href="#i-carta"/></svg> Piqueos</div>
+                    <div class="plato"><span class="nombre">Tequeños de queso · 8 unidades<span class="descripcion">Acompañados con guacamole.</span></span><span class="precio">S/ 14.00</span></div>
+                    <div class="plato"><span class="nombre">Chicharrón de pollo<span class="descripcion">Con papas fritas.</span></span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Club Sandwich<span class="descripcion">Con papas fritas.</span></span><span class="precio">S/ 22.00</span></div>
+                </div>
+            </div>
+
+            <div>
+                <div class="bloque-categoria">
+                    <div class="titulo-categoria"><svg class="ico" viewBox="0 0 24 24"><use href="#i-copa"/></svg> Cócteles · Pisco</div>
+                    <div class="plato"><span class="nombre">Chilcano clásico</span><span class="precio">S/ 14.00</span></div>
+                    <div class="plato"><span class="nombre">Chilcano de maracuyá</span><span class="precio">S/ 14.00</span></div>
+                    <div class="plato"><span class="nombre">Pisco sour</span><span class="precio">S/ 15.00</span></div>
+                    <div class="plato"><span class="nombre">Maracuyá sour</span><span class="precio">S/ 15.00</span></div>
+                    <div class="plato"><span class="nombre">Machu Picchu</span><span class="precio">S/ 16.00</span></div>
+                </div>
+
+                <div class="bloque-categoria">
+                    <div class="titulo-categoria"><svg class="ico" viewBox="0 0 24 24"><use href="#i-copa"/></svg> Cócteles · Ron</div>
+                    <div class="plato"><span class="nombre">Mojito clásico</span><span class="precio">S/ 14.00</span></div>
+                    <div class="plato"><span class="nombre">Mojito de canela</span><span class="precio">S/ 14.00</span></div>
+                    <div class="plato"><span class="nombre">Daiquiri clásico</span><span class="precio">S/ 14.00</span></div>
+                    <div class="plato"><span class="nombre">Daiquiri de fresa</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Daiquiri de durazno</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Piña colada</span><span class="precio">S/ 16.00</span></div>
+                </div>
+
+                <div class="bloque-categoria">
+                    <div class="titulo-categoria"><svg class="ico" viewBox="0 0 24 24"><use href="#i-copa"/></svg> Cócteles · Vodka y Gin</div>
+                    <div class="plato"><span class="nombre">Cosmopolitan</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Ruso blanco</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Ruso negro</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Vodka Martini</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Gin Tonic</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Tom Collins</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Gin/Gin</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Gin Fizz</span><span class="precio">S/ 16.00</span></div>
+                </div>
+
+                <div class="bloque-categoria">
+                    <div class="titulo-categoria"><svg class="ico" viewBox="0 0 24 24"><use href="#i-copa"/></svg> Cócteles · Tequila y especiales</div>
+                    <div class="plato"><span class="nombre">Shot de tequila</span><span class="precio">S/ 12.00</span></div>
+                    <div class="plato"><span class="nombre">Tequila Sunrise</span><span class="precio">S/ 14.00</span></div>
+                    <div class="plato"><span class="nombre">Margarita Blue</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Corona Margarita</span><span class="precio">S/ 28.00</span></div>
+                    <div class="plato"><span class="nombre">Aperol Spritz</span><span class="precio">S/ 20.00</span></div>
+                    <div class="plato"><span class="nombre">Amor en Llamas</span><span class="precio">S/ 18.00</span></div>
+                    <div class="plato"><span class="nombre">Sex on the Beach</span><span class="precio">S/ 18.00</span></div>
+                    <div class="plato"><span class="nombre">Whisky en las rocas</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Caipirinha</span><span class="precio">S/ 16.00</span></div>
+                    <div class="plato"><span class="nombre">Sangría (copa)</span><span class="precio">S/ 15.00</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== PROYECTO ==================== -->
+<section id="proyecto">
+    <div class="contenedor">
+        <div class="rotulo">Cómo está hecho</div>
+        <h2>Las decisiones que sostienen el sistema</h2>
+
+        <div class="rejilla-3" style="margin-top:34px">
+            <div class="tarjeta">
+                <div class="caja-icono"><svg class="ico" viewBox="0 0 24 24"><use href="#i-rayo"/></svg></div>
+                <h3>Tiempo real, no recargas</h3>
+                <p>Cocina y caja escuchan los cambios en lugar de consultar cada tanto. Nadie pulsa «actualizar».</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono magenta"><svg class="ico" viewBox="0 0 24 24"><use href="#i-escudo"/></svg></div>
+                <h3>Permisos en el servidor</h3>
+                <p>Esconder un botón no protege nada. Las reglas de la base de datos comprueban el rol en cada operación.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono verde"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+                <h3>Escritura atómica</h3>
+                <p>La comanda y sus productos se guardan en un solo lote: o entra todo, o no entra nada.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono"><svg class="ico" viewBox="0 0 24 24"><use href="#i-reloj"/></svg></div>
+                <h3>Coste que no crece</h3>
+                <p>Cada pantalla pide solo lo que muestra. El sistema no se vuelve más lento con los meses.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono magenta"><svg class="ico" viewBox="0 0 24 24"><use href="#i-telefono"/></svg></div>
+                <h3>Funciona sin cobertura</h3>
+                <p>La app guarda copia local: sigue mostrando los últimos datos y sincroniza al volver la señal.</p>
+            </div>
+            <div class="tarjeta">
+                <div class="caja-icono verde"><svg class="ico" viewBox="0 0 24 24"><use href="#i-reportes"/></svg></div>
+                <h3>Todo queda registrado</h3>
+                <p>Quién tomó cada pedido, quién cobró y a qué hora. El historial de almacén no se puede alterar.</p>
+            </div>
+        </div>
+
+        <div class="rejilla-2" style="margin-top:34px">
+            <div>
+                <h3>Tecnología</h3>
+                <div class="etiquetas">
+                    <span class="etiqueta">Java</span>
+                    <span class="etiqueta">Android SDK 24+</span>
+                    <span class="etiqueta">Firebase Authentication</span>
+                    <span class="etiqueta">Cloud Firestore</span>
+                    <span class="etiqueta">Reglas de seguridad</span>
+                    <span class="etiqueta">Gradle · Kotlin DSL</span>
+                </div>
+            </div>
+            <div>
+                <h3>Documentación</h3>
+                <p style="color:var(--tinta-media); font-size:15px; margin-bottom:0">
+                    Especificación de requisitos según IEEE 830 / ISO/IEC/IEEE 29148,
+                    matriz de trazabilidad, diagramas UML de casos de uso, clases,
+                    secuencia y estados, y el modelo de datos completo.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==================== PIE ==================== -->
+<footer class="pie">
+    <div class="contenedor">
+        <div class="pie-grid">
+            <div class="pie-marca">
+                <img src="logo-tukuman.png" alt="Tukuman Resto-Bar">
+                <p>
+                    Sistema de gestión de salón, cocina y almacén.<br>
+                    Hecho a medida para el local.
+                </p>
+            </div>
+            <div>
+                <h3>El sistema</h3>
+                <a href="#solucion">Qué resuelve</a>
+                <a href="#modulos">Módulos</a>
+                <a href="#proyecto">Cómo está hecho</a>
+            </div>
+            <div>
+                <h3>Para clientes</h3>
+                <a href="#carta">Ver la carta</a>
+                <a href="#pedidos">Pedir por QR</a>
+            </div>
+            <div>
+                <h3>El proyecto</h3>
+                <a href="#video">Entrevista</a>
+            </div>
+        </div>
+
+        <div class="pie-legal">
+            <span>Proyecto final de Programación Móvil · Andrés Penagos · Alexander Inche · Docente: Mag. Ing. José Antonio Castro Flores</span>
+            <span>2026</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
