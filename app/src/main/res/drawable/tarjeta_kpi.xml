@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de indicador. Va encima de la cabecera oscura, asi que en vez de
+     blanco solido lleva un velo translucido: deja pasar el degradado de la
+     marca y no corta la cabecera en dos bloques -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#1FFFFFFF" />
+    <corners android:radius="16dp" />
+    <stroke android:width="1dp" android:color="#26FFFFFF" />
+</shape>

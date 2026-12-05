@@ -7,6 +7,10 @@ La aplicación conecta al mozo, la cocina y la caja: la comanda que se toma en l
 mesa aparece en la pantalla de cocina en segundos, y se cobra sin volver a
 escribirla.
 
+**Versión web:** https://andr4dev.github.io/TukumanApp/app/ — el mismo sistema
+en el navegador, con menú lateral y un dashboard de inicio. Usa la misma base
+de Firebase que la app Android, así que las dos trabajan juntas en tiempo real.
+
 ## Tecnologías
 
 - Java
@@ -53,6 +57,27 @@ Cada empleado entra con su cuenta y ve solo las pantallas de su puesto.
 - Horarios y turnos
 - Reportes operativos
 
+## Versión web
+
+`web/app/` es el sistema completo para el navegador: una sola página en
+JavaScript, sin compilar, que usa el SDK web de Firebase contra el mismo
+proyecto y las mismas reglas que la app Android.
+
+- **Menú lateral** con las pantallas agrupadas en Atención, Operación y
+  Administración. Cada rol ve solo las suyas, igual que en Android. En el
+  celular el menú pasa a una barra inferior con las opciones del puesto.
+- **Dashboard de inicio** según el rol: venta del día y de la semana, cuentas
+  por cobrar, mapa del salón, comandas en curso con su tiempo de espera, lo más
+  pedido hoy y alertas del almacén. Todo se actualiza solo.
+- **Contadores en vivo** en el menú: tickets en cocina, cuentas abiertas e
+  insumos con alerta.
+- Tiquetera de cocina en dos columnas con aviso sonoro opcional, caja con las
+  cobradas del día, historial con filtros, tablero semanal de horarios y
+  reportes imprimibles.
+
+Se publica con `bash web/publicar.sh`. Detalles en
+[`web/DESPLIEGUE.md`](web/DESPLIEGUE.md).
+
 ## Estructura del proyecto
 
 ```
@@ -70,6 +95,7 @@ firestore.rules             reglas de seguridad del servidor
 docs/                       SRS, trazabilidad y diagramas UML (Word y Markdown)
 docs/diagramas/             los diagramas exportados como PNG
 web/                        landing informativa del proyecto
+web/app/                    sistema de gestión en versión web
 capturas/                   imágenes de la aplicación corriendo
 ```
 
@@ -80,9 +106,9 @@ también en Markdown para leerlos en GitHub.
 
 | Documento | Contenido | Entrega |
 |---|---|---|
-| Especificación de requisitos (IEEE 830 / ISO/IEC/IEEE 29148) | 56 RF, 18 RNF, modelo de datos, matriz de permisos y plan de verificación | [`docs/SRS-TukumanApp.docx`](docs/SRS-TukumanApp.docx) · [`.md`](docs/SRS-TukumanApp.md) |
+| Especificación de requisitos (IEEE 830 / ISO/IEC/IEEE 29148) | 61 RF, 20 RNF, modelo de datos, matriz de permisos y plan de verificación | [`docs/SRS-TukumanApp.docx`](docs/SRS-TukumanApp.docx) · [`.md`](docs/SRS-TukumanApp.md) |
 | Trazabilidad y diagramas UML | 7 problemas, matriz RF → caso de uso → código → prueba, y 7 diagramas | [`docs/Trazabilidad-y-UML-TukumanApp.docx`](docs/Trazabilidad-y-UML-TukumanApp.docx) · [`.md`](docs/trazabilidad-y-uml.md) |
-| Despliegue de la landing | Cómo publicar la página informativa | [`web/DESPLIEGUE.md`](web/DESPLIEGUE.md) |
+| Despliegue de la web | Cómo publicar la landing y el sistema web | [`web/DESPLIEGUE.md`](web/DESPLIEGUE.md) |
 
 Los diagramas se escriben en Mermaid dentro de los `.md` y se exportan a
 `docs/diagramas/` como PNG, que es lo que se incrusta en los Word y lo que se

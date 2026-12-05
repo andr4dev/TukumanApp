@@ -14,8 +14,9 @@ Requiere: pip install segno
 import sys
 import segno
 
-# Cambiar por el dominio definitivo antes de imprimir los codigos de las mesas
-URL_POR_DEFECTO = "https://tukuman-resto-bar.netlify.app/#pedidos"
+# Direccion publicada en GitHub Pages. Si el sitio se muda a otro dominio,
+# cambiarla aqui y volver a imprimir los codigos de las mesas
+URL_POR_DEFECTO = "https://andr4dev.github.io/TukumanApp/#pedidos"
 
 # Naranja del logo del local
 NARANJA = "#F36B21"
