@@ -36,6 +36,8 @@ public class HomeActivity extends PantallaBase {
 
     private Button botonCerrarSesion;
 
+    private Kpis kpis;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -79,6 +81,9 @@ public class HomeActivity extends PantallaBase {
     private void mostrarMenu() {
         mostrarSesion();
         acomodarSegunElRol();
+
+        kpis.mostrar(true);
+        kpis.escuchar();
     }
 
     // Mientras no se sepa el rol no se muestra ningun boton, para que nadie
@@ -87,6 +92,8 @@ public class HomeActivity extends PantallaBase {
 
         textoTitulo.setText("Tukuman Resto-Bar");
         textoSesion.setText("Recuperando su sesión...");
+
+        kpis.mostrar(false);
 
         mostrar(tituloAtencion, false);
         mostrar(tituloOperacion, false);
@@ -142,6 +149,8 @@ public class HomeActivity extends PantallaBase {
         botonPersonal = findViewById(R.id.botonPersonal);
 
         botonCerrarSesion = findViewById(R.id.botonCerrarSesion);
+
+        kpis = new Kpis(this);
     }
 
     private void mostrarSesion() {
@@ -225,5 +234,12 @@ public class HomeActivity extends PantallaBase {
 
     private void cerrarSesion() {
         volverAlLogin();
+    }
+
+    // Sin esto los listeners siguen cobrando lecturas despues de cerrar
+    @Override
+    protected void onDestroy() {
+        kpis.soltar();
+        super.onDestroy();
     }
 }

@@ -34,6 +34,12 @@
     <color name="ambar">#FFE8A33D</color>
     <color name="rojo">#FFD93A4B</color>
 
+    <!-- Variantes claras: los mismos estados pero sobre la cabecera
+         oscura, donde los tonos plenos quedan sin contraste -->
+    <color name="naranja_claro">#FFFF9456</color>
+    <color name="ambar_claro">#FFFFC266</color>
+    <color name="verde_claro">#FF3FD9A4</color>
+
     <!-- Barra de estado y cabecera oscura -->
     <color name="barra">#FF17171C</color>
     <color name="sombra">#14000000</color>

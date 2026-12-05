@@ -106,7 +106,7 @@ también en Markdown para leerlos en GitHub.
 
 | Documento | Contenido | Entrega |
 |---|---|---|
-| Especificación de requisitos (IEEE 830 / ISO/IEC/IEEE 29148) | 56 RF, 18 RNF, modelo de datos, matriz de permisos y plan de verificación | [`docs/SRS-TukumanApp.docx`](docs/SRS-TukumanApp.docx) · [`.md`](docs/SRS-TukumanApp.md) |
+| Especificación de requisitos (IEEE 830 / ISO/IEC/IEEE 29148) | 61 RF, 20 RNF, modelo de datos, matriz de permisos y plan de verificación | [`docs/SRS-TukumanApp.docx`](docs/SRS-TukumanApp.docx) · [`.md`](docs/SRS-TukumanApp.md) |
 | Trazabilidad y diagramas UML | 7 problemas, matriz RF → caso de uso → código → prueba, y 7 diagramas | [`docs/Trazabilidad-y-UML-TukumanApp.docx`](docs/Trazabilidad-y-UML-TukumanApp.docx) · [`.md`](docs/trazabilidad-y-uml.md) |
 | Despliegue de la web | Cómo publicar la landing y el sistema web | [`web/DESPLIEGUE.md`](web/DESPLIEGUE.md) |
 

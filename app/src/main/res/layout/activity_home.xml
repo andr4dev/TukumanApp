@@ -39,6 +39,162 @@
             android:textColor="#B3FFFFFF"
             android:layout_marginTop="12dp" />
 
+        <!-- Los cuatro indicadores del inicio, los mismos de la version web.
+             La fila del dinero solo la ven el administrador y el encargado -->
+        <LinearLayout
+            android:id="@+id/filaKpis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="20dp"
+            android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/filaDinero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:layout_marginBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="@drawable/tarjeta_kpi"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/kpiVentasValor"
+                    style="@style/KpiValor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/verde_claro"
+                    android:text="--" />
+
+                <TextView
+                    style="@style/KpiRotulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="VENTAS DE HOY" />
+
+                <TextView
+                    android:id="@+id/kpiVentasPie"
+                    style="@style/KpiPie"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="@drawable/tarjeta_kpi"
+                android:padding="12dp"
+                android:layout_marginLeft="10dp">
+
+                <TextView
+                    android:id="@+id/kpiCobrarValor"
+                    style="@style/KpiValor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/blanco"
+                    android:text="--" />
+
+                <TextView
+                    style="@style/KpiRotulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="POR COBRAR" />
+
+                <TextView
+                    android:id="@+id/kpiCobrarPie"
+                    style="@style/KpiPie"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="@drawable/tarjeta_kpi"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/kpiMesasValor"
+                    style="@style/KpiValor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/naranja_claro"
+                    android:text="--" />
+
+                <TextView
+                    style="@style/KpiRotulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="MESAS OCUPADAS" />
+
+                <TextView
+                    android:id="@+id/kpiMesasPie"
+                    style="@style/KpiPie"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="@drawable/tarjeta_kpi"
+                android:padding="12dp"
+                android:layout_marginLeft="10dp">
+
+                <TextView
+                    android:id="@+id/kpiCocinaValor"
+                    style="@style/KpiValor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ambar_claro"
+                    android:text="--" />
+
+                <TextView
+                    style="@style/KpiRotulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="EN COCINA" />
+
+                <TextView
+                    android:id="@+id/kpiCocinaPie"
+                    style="@style/KpiPie"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        </LinearLayout>
+
     </LinearLayout>
 
     <ScrollView

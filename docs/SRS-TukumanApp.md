@@ -11,8 +11,8 @@ Basado en **IEEE 830 / ISO/IEC/IEEE 29148**
 | Empresa seleccionada | Tukuman Resto-Bar |
 | Representante de la empresa | Eimer Vara Esteban — Gerente General, Tukuman Brothers SAC |
 | Rubro | Restaurantes y bares (servicio de alimentos y bebidas) |
-| Versión del documento | v1.0 |
-| Fecha | 28 / 11 / 2026 |
+| Versión del documento | v1.1 |
+| Fecha | 05 / 12 / 2026 |
 | Equipo | Penagos Correa, Andrés Felipe · Inche Delgado, Alexander Moises |
 | Docente | Mag. Ing. José Antonio Castro Flores |
 
@@ -29,9 +29,11 @@ construido corresponde a lo acordado.
 
 ### 1.2 Alcance
 
-**TukumanApp** es una aplicación Android que cubre el ciclo operativo del local:
-la toma del pedido en la mesa, su preparación en cocina, el cobro en caja y el
-control del almacén y del personal.
+**TukumanApp** es un sistema con dos clientes, una aplicación Android y una
+versión web para el navegador, que cubre el ciclo operativo del local: la toma
+del pedido en la mesa, su preparación en cocina, el cobro en caja y el control
+del almacén y del personal. Los dos clientes usan la misma base de datos y las
+mismas reglas de seguridad, así que trabajan juntos en tiempo real.
 
 **Lo que el sistema hace:**
 
@@ -41,6 +43,7 @@ control del almacén y del personal.
 - Lleva el stock de insumos con su historial de movimientos.
 - Administra la carta, el personal y los turnos.
 - Entrega reportes operativos del día.
+- Ofrece, en la versión web, un dashboard de inicio con los indicadores del día según el rol.
 
 **Lo que el sistema no hace** (fuera del alcance de esta versión):
 
@@ -49,7 +52,7 @@ control del almacén y del personal.
 - No divide cuentas entre varios comensales.
 - No descuenta insumos automáticamente al vender un producto.
 - No gestiona delivery ni pedidos para llevar.
-- No funciona en iOS ni en navegador web.
+- No tiene aplicación nativa para iOS; desde un iPhone se usa la versión web.
 
 ### 1.3 Definiciones y abreviaturas
 
@@ -83,21 +86,31 @@ El sistema es autónomo: no reemplaza ni se integra con ningún software previo.
 Antes del proyecto, el local trabajaba con comandas en papel y cuentas sumadas
 a mano.
 
+El personal puede trabajar desde la app Android o desde la versión web,
+publicada en GitHub Pages. Las dos leen y escriben en el mismo proyecto de
+Firebase: una comanda enviada desde el celular aparece al instante en la cocina
+de la web, y al revés.
+
 ```mermaid
 graph TB
-    MZ["Móvil del mozo"]
-    CO["Tablet de cocina"]
-    CA["Móvil de caja"]
+    MZ["Móvil del mozo<br/>App Android"]
+    CO["Tablet de cocina<br/>App Android"]
+    CA["Móvil de caja<br/>App Android"]
+    WB["Computadora o celular<br/>Versión web"]
     FB["Firebase<br/>Authentication · Cloud Firestore<br/>Reglas de seguridad"]
+    GH["GitHub Pages<br/>Aloja la versión web"]
     MZ --> FB
     CO --> FB
     CA --> FB
+    WB --> FB
+    WB -. carga la página .-> GH
 ```
 
 ### 2.2 Funciones del producto
 
 | Módulo | Función principal |
 |---|---|
+| Inicio | Menú con las pantallas del rol y, en la versión web, dashboard con los indicadores del día |
 | Autenticación | Ingreso con correo y contraseña, con rol asociado |
 | Comandas | Tomar el pedido y enviarlo a cocina |
 | Tiquetera | Ver y avanzar las comandas en preparación |
@@ -125,17 +138,18 @@ local (mesa, comanda, mozo, carta) y no términos técnicos.
 
 | # | Restricción |
 |---|---|
-| C-01 | Plataforma Android, versión 7.0 (API 24) o superior |
-| C-02 | Desarrollo en Java, sin frameworks multiplataforma |
+| C-01 | App: Android 7.0 (API 24) o superior. Versión web: navegador actualizado (Chrome, Edge, Firefox o Safari) |
+| C-02 | App en Java, sin frameworks multiplataforma. Versión web en HTML, CSS y JavaScript, sin frameworks ni servidor propio |
 | C-03 | Requiere conexión a internet para sincronizar |
 | C-04 | Depende del plan gratuito de Firebase (Spark): 50 000 lecturas/día |
 | C-05 | Moneda fija en soles peruanos (S/) |
 | C-06 | Las cuentas de usuario solo las crea el administrador; no hay registro público |
+| C-07 | La versión web se publica como sitio estático en GitHub Pages, por lo que el repositorio debe ser público |
 
 ### 2.5 Suposiciones y dependencias
 
 - El local cuenta con wifi en la zona de mesas y en la cocina.
-- Cada empleado dispone de un dispositivo Android o comparte uno del local.
+- Cada empleado dispone de un dispositivo Android o de un equipo con navegador, propio o del local.
 - El proyecto de Firebase está activo y con las reglas de seguridad publicadas.
 - Los precios de la carta se mantienen relativamente estables.
 
@@ -253,7 +267,17 @@ Prioridad: **Alta** = imprescindible · **Media** = importante · **Baja** = des
 | RF-55 | El sistema debe mostrar los insumos faltantes | Media | Implementado |
 | RF-56 | El administrador debe poder consultar el historial de comandas con filtro por estado | Media | Implementado |
 
-**Resumen:** 56 requisitos funcionales · 51 implementados (91%) · 5 pendientes
+#### Versión web y navegación
+
+| ID | Requisito | Prioridad | Estado |
+|---|---|:---:|:---:|
+| RF-57 | El sistema debe poder usarse desde un navegador web con las mismas cuentas, roles y datos que la app Android | Alta | Implementado |
+| RF-58 | Las funciones de cada rol deben reunirse en un menú de navegación: lateral en computadora y barra inferior en celular | Alta | Implementado |
+| RF-59 | La pantalla de inicio debe mostrar un dashboard con indicadores en vivo según el rol: venta del día y de la semana, cuentas por cobrar, mesas ocupadas y comandas en cocina | Alta | Implementado |
+| RF-60 | El menú debe mostrar contadores en vivo de comandas en cocina, cuentas abiertas e insumos con alerta | Media | Implementado |
+| RF-61 | El dashboard debe mostrar el mapa del salón y abrir la comanda de una mesa al tocarla | Media | Implementado |
+
+**Resumen:** 61 requisitos funcionales · 56 implementados (92%) · 5 pendientes
 
 ---
 
@@ -302,15 +326,22 @@ Prioridad: **Alta** = imprescindible · **Media** = importante · **Baja** = des
 | RNF-17 | El código debe estar comentado en español | Comentarios que explican el porqué |
 | RNF-18 | El análisis estático no debe reportar errores | `lintDebug` sin errores |
 
+#### Portabilidad
+
+| ID | Requisito | Criterio de aceptación |
+|---|---|---|
+| RNF-19 | La versión web debe adaptarse a celular, tablet y computadora | Sin desplazamiento horizontal desde 360 px de ancho |
+| RNF-20 | La versión web no debe requerir un servidor propio | Sitio estático en GitHub Pages; los datos van directo a Firebase |
+
 ---
 
 ### 3.3 Interfaces externas
 
 | Tipo | Descripción |
 |---|---|
-| **Usuario** | Interfaz táctil Android, pantallas de 5" a 10". Paleta tomada del logo del local |
-| **Hardware** | Dispositivo Android con API 24+, conexión wifi o datos |
-| **Software** | Firebase Authentication (correo/contraseña) y Cloud Firestore |
+| **Usuario** | App Android: interfaz táctil, pantallas de 5" a 10". Versión web: menú lateral en computadora y barra inferior en celular. Las dos usan la paleta tomada del logo del local |
+| **Hardware** | Dispositivo Android con API 24+ o cualquier equipo con un navegador actualizado; conexión wifi o datos |
+| **Software** | Firebase Authentication (correo/contraseña) y Cloud Firestore, con el SDK de Android y el SDK web. GitHub Pages aloja la versión web |
 | **Comunicación** | HTTPS contra los servidores de Firebase |
 
 ---
@@ -324,12 +355,12 @@ Nueve colecciones en Cloud Firestore:
 | `empleados` | Ficha de cada trabajador. El id es el UID de Firebase | nombre, correo, rol, activo |
 | `productos` | Carta del local | nombre, categoria, precio, descripcion, disponible |
 | `categorias` | Secciones de la carta | nombre |
-| `mesas` | Mesas del salón | numero, zona, estado |
+| `mesas` | Mesas del salón | numero, capacidad, zona, estado |
 | `comandas` | Cabecera del pedido | mesa, mesaId, mozo, mozoId, estado, total, fecha, fechaCobro |
 | `detalle_comanda` | Líneas del pedido | comandaId, productoId, nombre, cantidad, precio, subtotal |
 | `almacen` | Insumos | nombre, tipo, unidad, stock, stockMinimo |
-| `movimientos` | Historial de almacén | insumoId, tipo, cantidad, fecha, responsable |
-| `turnos` | Horarios del personal | empleadoId, fecha, horaInicio, horaFin |
+| `movimientos` | Historial de almacén | insumoId, nombre, tipo, cantidad, motivo, usuario, fecha |
+| `turnos` | Horarios del personal | empleadoId, nombre, rol, dia, horaInicio, horaFin |
 
 ### Estados de una comanda
 
@@ -350,8 +381,12 @@ graph LR
 
 ## 5. Matriz de permisos
 
+La misma matriz rige en la app Android y en la versión web. Las reglas de
+Firestore la aplican en el servidor para las dos.
+
 | Pantalla | Administrador | Encargado | Mesera | Cocina |
 |---|:---:|:---:|:---:|:---:|
+| Inicio (dashboard) | ✓ | ✓ | ✓ | ✓ |
 | Nueva comanda | ✓ | ✓ | ✓ | |
 | Tiquetera | ✓ | | | ✓ |
 | Caja | ✓ | ✓ | | |
@@ -383,6 +418,9 @@ graph LR
 | RF-29 | Cobrar una cuenta | La mesa pasa a libre y sale de la lista |
 | RF-31 | Cobrar dos comandas | El total del día suma ambas |
 | RF-47 | Dejar un insumo por debajo de su mínimo | Aparece marcado como por acabarse |
+| RF-57 | Entrar en la versión web con la cuenta de una mesera | Ve solo Inicio y Nueva comanda; si escribe la dirección de Caja, vuelve al inicio con un aviso |
+| RF-58 | Abrir la versión web en un celular | El menú pasa a una barra inferior y no hay desplazamiento horizontal |
+| RF-59 | Cobrar una cuenta en la app Android con el dashboard web abierto | La venta de hoy sube sola, sin recargar la página |
 
 ---
 
@@ -403,3 +441,4 @@ graph LR
 | Versión | Fecha | Cambios | Autor |
 |---|---|---|---|
 | v1.0 | 28/11/2026 | Versión inicial | Penagos Correa, Andrés Felipe · Inche Delgado, Alexander Moises |
+| v1.1 | 05/12/2026 | Versión web (RF-57 a RF-61, RNF-19, RNF-20) y campos corregidos en el modelo de datos | Penagos Correa, Andrés Felipe · Inche Delgado, Alexander Moises |
